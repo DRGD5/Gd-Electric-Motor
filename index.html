@@ -1821,43 +1821,54 @@ h2.pd-title{line-height:1.2}
 </style>
 <style id="gdDesign2">
 /* ===== Rewinding promo card ===== */
-.rw-promo{position:relative;overflow:hidden;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b1d4d 0%,#1b4fd0 60%,#2b7bff 100%);box-shadow:0 14px 34px rgba(27,79,208,.35);border:1px solid rgba(255,255,255,.14)}
+.rw-promo{position:relative;overflow:hidden;padding:13px 14px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b1d4d 0%,#1b4fd0 60%,#2b7bff 100%);box-shadow:0 14px 34px rgba(27,79,208,.35);border:1px solid rgba(255,255,255,.14)}
 .rw-promo:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,138,31,.55),rgba(245,138,31,0) 70%);pointer-events:none}
 .rw-promo:after{content:"";position:absolute;left:-40px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(37,214,160,.28),rgba(37,214,160,0) 70%);pointer-events:none}
 .rw-promo>*{position:relative;z-index:1}
-.rw-top{display:flex;gap:14px;align-items:center}
-.rw-ico{flex:0 0 58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px)}
+.rw-top{display:flex;gap:12px;align-items:center}
+.rw-ico{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
 .rw-txt{min-width:0}
-.rw-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:#f58a1f;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:1.2px;margin-bottom:6px}
-.rw-promo h2{margin:0 0 4px;font-size:1.18rem;line-height:1.22;color:#fff}
-.rw-promo p{margin:0;font-size:.88rem;line-height:1.45;color:rgba(255,255,255,.86)}
-.rw-flow{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;margin:14px 0 14px;overflow:hidden}
-.rw-flow span{padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:.74rem;font-weight:800;color:#fff;white-space:nowrap}
+.rw-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:#f58a1f;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:1.2px;margin-bottom:3px;line-height:1.3}
+.rw-promo h2{margin:0 0 2px;font-size:1.02rem;line-height:1.2;color:#fff}
+.rw-promo p{margin:0;font-size:.8rem;line-height:1.35;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rw-flow{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;margin:10px 0 10px;overflow:hidden}
+.rw-flow span{padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:.7rem;font-weight:800;color:#fff;white-space:nowrap}
 .rw-flow i{font-style:normal;color:rgba(255,255,255,.6);font-weight:900}
-.rw-cta{width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:900;font-size:.98rem;color:#fff;background:linear-gradient(135deg,#f58a1f,#ff6a3d);box-shadow:0 8px 20px rgba(245,138,31,.38);cursor:pointer}
+.rw-cta{width:100%;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#f58a1f,#ff6a3d);box-shadow:0 8px 20px rgba(245,138,31,.38);cursor:pointer}
 .rw-cta:active{transform:scale(.98)}
 @media(min-width:700px){.rw-promo{display:flex;align-items:center;gap:22px}.rw-top{flex:1}.rw-flow{margin:0}.rw-cta{width:auto;white-space:nowrap}}
 
-/* ===== Categories page: chips on phones, nicer product cards ===== */
+/* ===== Categories page: slim side menu + clean product cards ===== */
 @media(max-width:650px){
-  #view-categories .cat-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-  #view-categories .cat-side{position:sticky!important;top:104px!important;z-index:5;display:flex!important;flex-direction:row!important;gap:8px!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px!important;border-radius:16px!important;background:var(--bg)!important;border:1px solid rgba(128,128,128,.25)!important;box-shadow:0 6px 16px rgba(0,0,0,.08);scrollbar-width:none}
-  #view-categories .cat-side::-webkit-scrollbar{display:none}
-  #view-categories .cs-item{flex:0 0 auto!important;width:auto!important;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:5px 12px 5px 5px!important;border:1px solid rgba(128,128,128,.3)!important;border-left-width:1px!important;border-bottom-width:1px!important;border-radius:99px!important;background:rgba(128,128,128,.08)!important;white-space:nowrap}
-  #view-categories .cs-ic,#view-categories .cs-ic img{width:30px!important;height:30px!important;font-size:1.1rem!important}
-  #view-categories .cs-item b{font-size:.82rem!important;word-break:normal!important}
-  #view-categories .cs-item small{font-size:.7rem!important;padding:1px 7px;border-radius:99px;background:rgba(128,128,128,.22);opacity:1!important}
-  #view-categories .cs-item.active{background:linear-gradient(135deg,#2069e8,#4d8eff)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 14px rgba(32,105,232,.35)}
+  #view-categories .cat-layout{grid-template-columns:82px minmax(0,1fr)!important;gap:8px!important}
+  #view-categories .cat-side{padding:6px!important;gap:6px;display:flex!important;flex-direction:column;border:0!important;background:rgba(128,128,128,.10)!important;border-radius:18px!important}
+  #view-categories .cs-item{flex-direction:column!important;align-items:center!important;gap:4px!important;padding:9px 3px 8px!important;border:1px solid transparent!important;border-left-width:1px!important;border-bottom:1px solid transparent!important;border-radius:14px!important;background:transparent!important;transition:background .15s}
+  #view-categories .cs-item:last-child{border-bottom:1px solid transparent!important}
+  #view-categories .cs-ic,#view-categories .cs-ic img{width:42px!important;height:42px!important;font-size:1.35rem!important;border-radius:50%}
+  #view-categories .cs-ic{background:var(--bg);border:1px solid rgba(128,128,128,.25);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  #view-categories .cs-ic img{border:0}
+  #view-categories .cs-item b{font-size:.68rem!important;line-height:1.2!important;font-weight:800;word-break:normal!important;overflow-wrap:anywhere}
+  #view-categories .cs-item small{font-size:.64rem!important;padding:0 7px;border-radius:99px;background:rgba(128,128,128,.22);opacity:1!important}
+  #view-categories .cs-item.active{background:linear-gradient(160deg,#2069e8,#4d8eff)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 18px rgba(32,105,232,.35)}
   #view-categories .cs-item.active small{background:rgba(255,255,255,.28)}
-  #view-categories .cat-main .products{gap:12px!important}
+  #view-categories .cat-main .products{gap:10px!important}
 }
 .product.compact{box-shadow:0 6px 18px rgba(20,22,42,.08)!important;transition:transform .15s,box-shadow .15s}
-.product.compact:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,22,42,.14)!important}
+.product.compact:hover{transform:translateY(-2px)}
 .product.compact .product-visual.has-img img{object-fit:contain!important;padding:8px;background:#fff}
-.product.compact .product-info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3!important}
-.product.compact .price-row.pr-flex{align-items:flex-end!important}
-.product.compact .price-row.pr-flex .price{display:flex!important;flex-direction:column;line-height:1.1;white-space:normal!important}
-.product.compact .price-row.pr-flex .price small{display:block;font-size:.68rem!important;font-weight:800;opacity:.7;margin-top:2px}
+.product.compact .product-info{position:relative;padding-top:24px!important}
+@media(max-width:650px){
+  .product.compact .product-info h3{font-size:.84rem!important;overflow-wrap:anywhere;hyphens:auto}
+  #view-categories .cat-main .section-heading{flex-wrap:wrap;gap:4px 10px}
+  #view-categories .cat-main .section-heading h2{font-size:1rem}
+  #view-categories .cat-main .section-heading .text-link{font-size:.78rem}
+}
+.product.compact .product-info h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3!important;padding-right:0}
+.product.compact .price-row.pr-flex{align-items:flex-end!important;padding-right:0}
+.product.compact .price-row.pr-flex .price{display:flex!important;flex-direction:column;line-height:1.1;white-space:normal!important;font-size:clamp(.95rem,4.2vw,1.12rem)!important}
+.product.compact .price-row.pr-flex .price small{display:block;font-size:.66rem!important;font-weight:800;opacity:.7;margin-top:2px}
+.product.compact .card-cart{position:absolute!important;right:8px;top:-22px;width:40px!important;height:40px!important;margin:0!important;border:3px solid #fff!important;font-size:1.05rem!important;animation:none!important;box-shadow:0 6px 14px rgba(37,99,235,.4)!important}
+html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!important}
 </style>
 </head>
 <body><noscript><div style="padding:16px;font-family:Arial,sans-serif"><h1>GD Electric Motors - Rwanda</h1><p>Motor rewinding, electric motor repair, electric motors, fan motors, water pumps and spare parts. Call 0784661800 or WhatsApp us.</p><p>Dukora moteri (Rewinding), dukanasana moteri, tugurisha moteri, pompe z'amazi n'ibindi bikoresho. Duhamagare kuri 0784661800.</p></div></noscript>
@@ -1893,22 +1904,22 @@ h2.pd-title{line-height:1.2}
           <div class="rw-ico" aria-hidden="true">🔧</div>
           <div class="rw-txt">
             <span class="rw-tag" data-en="SERVICE" data-rw="SERIVISI">SERVICE</span>
-            <h2 data-en="Motor repair &amp; rewinding" data-rw="Gusana no gusubiza amashanyarazi mu mamoteri">Motor repair &amp; rewinding</h2>
-            <p data-en="Burnt or not starting? See how it works and request a price in minutes." data-rw="Moteri yatwitse cyangwa ntifata? Reba uko bikorwa, usabe igiciro mu minota mike.">Burnt or not starting? See how it works and request a price in minutes.</p>
+            <h2 data-en="Motor repair &amp; rewinding" data-rw="Gusana moteri (Rewinding)">Motor repair &amp; rewinding</h2>
+            <p data-en="Burnt or not starting? See how it works and request a price in minutes." data-rw="Moteri yawe yatwitse cyangwa ntikora? Reba uko tuyisana, hanyuma usabe igiciro.">Burnt or not starting? See how it works and request a price in minutes.</p>
           </div>
         </div>
         <div class="rw-flow" aria-hidden="true">
-          <span data-en="Bring" data-rw="Tuzana">Bring</span><i>›</i>
-          <span data-en="Test" data-rw="Gupima">Test</span><i>›</i>
+          <span data-en="Bring" data-rw="Uzana">Bring</span><i>›</i>
+          <span data-en="Test" data-rw="Dupima">Test</span><i>›</i>
           <span data-en="Price" data-rw="Igiciro">Price</span><i>›</i>
-          <span data-en="Repair" data-rw="Gusana">Repair</span>
+          <span data-en="Repair" data-rw="Dusana">Repair</span>
         </div>
-        <button class="rw-cta" type="button" onclick="showView('rewinding')" data-en="How it works &amp; request a price →" data-rw="Uko bikorwa &amp; saba igiciro →">How it works &amp; request a price →</button>
+        <button class="rw-cta" type="button" onclick="showView('rewinding')" data-en="How it works &amp; request a price →" data-rw="Reba uko bikorwa, usabe igiciro →">How it works &amp; request a price →</button>
       </div>
     </section>
 
     <section class="section" id="servicesSection">
-      <div class="section-heading svc-head"><div><h2 data-en="🛠️ Our services" data-rw="🛠️ Serivisi dukora">🛠️ Our services</h2><small class="svc-sub" data-en="Professional repair and rewinding you can trust" data-rw="Gusana no gusubiza amashanyarazi mu mamoteri, twizewe">Professional repair and rewinding you can trust</small></div><span class="svc-swipe" data-en="Swipe ›" data-rw="Sunikira ›">Swipe ›</span></div>
+      <div class="section-heading svc-head"><div><h2 data-en="🛠️ Our services" data-rw="🛠️ Serivisi dukora">🛠️ Our services</h2><small class="svc-sub" data-en="Professional repair and rewinding you can trust" data-rw="Gusana moteri (Rewinding), twizewe">Professional repair and rewinding you can trust</small></div><span class="svc-swipe" data-en="Swipe ›" data-rw="Sunikira ›">Swipe ›</span></div>
       <div class="svc-grid" id="servicesList"></div>
     </section>
 
@@ -2008,12 +2019,12 @@ h2.pd-title{line-height:1.2}
     <button class="text-link" onclick="showView('home')" data-en="← Back to home" data-rw="← Subira ahabanza">← Back to home</button>
     <div class="rw-page">
       <div class="rw-hero">
-        <h2 data-en="🔧 Motor repair &amp; rewinding" data-rw="🔧 Gusana no gusubiza amashanyarazi mu mamoteri">🔧 Motor repair &amp; rewinding</h2>
-        <p data-en="Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work." data-rw="Moteri yatwitse, ivuza urusaku cyangwa ntabwo ifata? Tugezeho moteri yawe, tuyipime, tuyisubize amashanyarazi, tuyikugarurire ikora.">Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work.</p>
+        <h2 data-en="🔧 Motor repair &amp; rewinding" data-rw="🔧 Gusana moteri (Rewinding)">🔧 Motor repair &amp; rewinding</h2>
+        <p data-en="Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work." data-rw="Moteri yawe yatwitse, ivuga cyane cyangwa ntikora? Tuzanire, tuyipime, tuyisane, tuyiguhe ikora neza.">Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work.</p>
         <button class="primary" type="button" onclick="document.getElementById('rwForm').scrollIntoView({behavior:'smooth'})" data-en="Request a price" data-rw="Saba igiciro">Request a price</button>
       </div>
 
-      <h3 class="rw-h" data-en="What we work on" data-rw="Ibyo dukoraho">What we work on</h3>
+      <h3 class="rw-h" data-en="What we work on" data-rw="Dusana iki?">What we work on</h3>
       <div class="rw-chips">
         <span data-en="Single-phase motors" data-rw="Moteri za single-phase">Single-phase motors</span>
         <span data-en="Three-phase motors" data-rw="Moteri za three-phase">Three-phase motors</span>
@@ -2024,17 +2035,17 @@ h2.pd-title{line-height:1.2}
 
       <h3 class="rw-h" data-en="How it works" data-rw="Uko bikorwa">How it works</h3>
       <ol class="rw-steps">
-        <li><div><b data-en="Bring or send us your motor" data-rw="Tuzanire cyangwa utubwire moteri yawe">Bring or send us your motor</b><span data-en="Visit us, or message us on WhatsApp with a photo of the motor and its nameplate." data-rw="Utugereho, cyangwa utwandikire kuri WhatsApp ushyiremo ifoto ya moteri n'akarango kayo (nameplate).">Visit us, or message us on WhatsApp with a photo of the motor and its nameplate.</span></div></li>
-        <li><div><b data-en="We test and find the fault" data-rw="Turayipima tukamenya ikibazo">We test and find the fault</b><span data-en="We check the windings, bearings and other parts to see what is wrong." data-rw="Dupima insinga (windings), bearings n'ibindi kugira ngo tumenye icyangiritse.">We check the windings, bearings and other parts to see what is wrong.</span></div></li>
-        <li><div><b data-en="You get a price" data-rw="Uhabwa igiciro">You get a price</b><span data-en="We explain the work needed and agree the price with you before we start." data-rw="Tukubwira akazi gakenewe, tukumvikana ku giciro mbere yo gutangira.">We explain the work needed and agree the price with you before we start.</span></div></li>
-        <li><div><b data-en="We rewind and repair" data-rw="Turayisubiza amashanyarazi tukayisana">We rewind and repair</b><span data-en="We rewind the motor, replace worn parts and test it." data-rw="Dusubiza insinga, duhindura ibyashaje, tukayipima.">We rewind the motor, replace worn parts and test it.</span></div></li>
-        <li><div><b data-en="Collect your motor" data-rw="Ufata moteri yawe">Collect your motor</b><span data-en="We tell you when it is ready, and you collect it working." data-rw="Tukubwira ko yarangiye, ukayifata ikora.">We tell you when it is ready, and you collect it working.</span></div></li>
+        <li><div><b data-en="Bring or send us your motor" data-rw="Zana moteri yawe">Bring or send us your motor</b><span data-en="Visit us, or message us on WhatsApp with a photo of the motor and its nameplate." data-rw="Utugereho, cyangwa utwandikire kuri WhatsApp ushyiremo ifoto ya moteri n'akarango kayo (nameplate).">Visit us, or message us on WhatsApp with a photo of the motor and its nameplate.</span></div></li>
+        <li><div><b data-en="We test and find the fault" data-rw="Tuyipima tukamenya ikibazo">We test and find the fault</b><span data-en="We check the windings, bearings and other parts to see what is wrong." data-rw="Dupima insinga (windings), bearings n'ibindi byose kugira ngo tumenye icyangiritse.">We check the windings, bearings and other parts to see what is wrong.</span></div></li>
+        <li><div><b data-en="You get a price" data-rw="Tukubwira igiciro">You get a price</b><span data-en="We explain the work needed and agree the price with you before we start." data-rw="Tukubwira akazi gakenewe, tukumvikana ku giciro mbere yo gutangira.">We explain the work needed and agree the price with you before we start.</span></div></li>
+        <li><div><b data-en="We rewind and repair" data-rw="Turayisana">We rewind and repair</b><span data-en="We rewind the motor, replace worn parts and test it." data-rw="Dusubizamo insinga (rewinding), duhindura ibyashaje, hanyuma tukayipima.">We rewind the motor, replace worn parts and test it.</span></div></li>
+        <li><div><b data-en="Collect your motor" data-rw="Ufata moteri yawe">Collect your motor</b><span data-en="We tell you when it is ready, and you collect it working." data-rw="Tukumenyesha ko yarangiye, ukayifata ikora neza.">We tell you when it is ready, and you collect it working.</span></div></li>
       </ol>
 
-      <h3 class="rw-h" data-en="Helpful to have ready" data-rw="Ibyafasha kwihutisha">Helpful to have ready</h3>
+      <h3 class="rw-h" data-en="Helpful to have ready" data-rw="Ibyakwihutisha serivisi">Helpful to have ready</h3>
       <ul class="rw-list">
-        <li data-en="A photo of the nameplate (power in kW/HP, voltage, speed)" data-rw="Ifoto y'akarango (nameplate): ingufu kuri kW/HP, voltage, umuvuduko">A photo of the nameplate (power in kW/HP, voltage, speed)</li>
-        <li data-en="What went wrong: smoke, burning smell, tripping, humming, not starting" data-rw="Ikibazo cyabaye: umwotsi, impumuro y'ikibatsi, kuzimya, urusaku, kutabasha gufata">What went wrong: smoke, burning smell, tripping, humming, not starting</li>
+        <li data-en="A photo of the nameplate (power in kW/HP, voltage, speed)" data-rw="Ifoto y'akarango ka moteri (nameplate): ingufu (kW/HP), voltage, umuvuduko (RPM)">A photo of the nameplate (power in kW/HP, voltage, speed)</li>
+        <li data-en="What went wrong: smoke, burning smell, tripping, humming, not starting" data-rw="Ikibazo cyabaye: umwotsi, impumuro y'ikibatsi, kuzimya amashanyarazi, urusaku, cyangwa kutaka">What went wrong: smoke, burning smell, tripping, humming, not starting</li>
       </ul>
 
       <h3 class="rw-h" id="rwFormTitle" data-en="Request a price" data-rw="Saba igiciro">Request a price</h3>
@@ -2054,10 +2065,10 @@ h2.pd-title{line-height:1.2}
             </select></div>
           <div class="rw-f"><label for="rwPower" data-en="Power (kW or HP, if known)" data-rw="Ingufu (kW cyangwa HP, niba uzizi)">Power (kW or HP, if known)</label><input id="rwPower" type="text" maxlength="30" placeholder="e.g. 3 kW / 5 HP"></div>
         </div>
-        <div class="rw-f"><label for="rwProblem" data-en="What is the problem?" data-rw="Ikibazo ni ikihe?">What is the problem?</label><textarea id="rwProblem" maxlength="400" data-placeholder-en="e.g. burning smell, stopped suddenly, humming..." data-placeholder-rw="urugero: impumuro y'ikibatsi, yahagaze gitumo, ivuza urusaku..." placeholder="e.g. burning smell, stopped suddenly, humming..."></textarea></div>
+        <div class="rw-f"><label for="rwProblem" data-en="What is the problem?" data-rw="Ikibazo ni ikihe?">What is the problem?</label><textarea id="rwProblem" maxlength="400" data-placeholder-en="e.g. burning smell, stopped suddenly, humming..." data-placeholder-rw="urugero: impumuro y'ikibatsi, yahagaze gitunguranye, ivuga cyane..." placeholder="e.g. burning smell, stopped suddenly, humming..."></textarea></div>
         <p class="rw-err" id="rwErr" role="alert"></p>
         <button class="primary rw-ok" type="button" id="rwSend" data-en="🟢 Send request on WhatsApp" data-rw="🟢 Ohereza ubusabe kuri WhatsApp">🟢 Send request on WhatsApp</button>
-        <p class="rw-note" data-en="WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate." data-rw="WhatsApp izafunguka ubusabe bwawe bwamaze kwandikwa. Nyuma, ohereza kandi ifoto y'akarango ka moteri.">WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate.</p>
+        <p class="rw-note" data-en="WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate." data-rw="WhatsApp iraza gufunguka ubusabe bwawe bwamaze kwandikwa. Nyuma yaho, ohereza kandi ifoto y'akarango ka moteri.">WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate.</p>
       </div>
     </div>
   </section>
@@ -5245,7 +5256,9 @@ function gdSavePdf(btn) {
 (function(){
   var bar=document.getElementById("installBar"); if(!bar) return;
   if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+    var hadSW = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){ if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(function(reg){ try { reg.update(); } catch(e){} }).catch(function(){}); });
   }
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
   var KEY="gdInstallDismissed", deferred=null;
