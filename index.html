@@ -1794,6 +1794,36 @@ h2.page-title{line-height:1.08;letter-spacing:-1px;font-size:clamp(1.5rem,5vw,1.
 .sh-card h2{margin:4px 0 8px;font-size:1.6rem;line-height:1.15;color:#fff;overflow-wrap:anywhere}
 h2.pd-title{line-height:1.2}
 </style>
+<style id="rwStyles">
+.rw-promo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(32,105,232,.18),rgba(37,214,160,.10));}
+.rw-promo .rw-ico{font-size:2.4rem;line-height:1}
+.rw-promo .rw-txt{flex:1 1 220px;min-width:0}
+.rw-promo h2{margin:0 0 4px;font-size:1.15rem}
+.rw-promo p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.rw-page{max-width:820px;margin:0 auto}
+.rw-hero{padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(32,105,232,.20),rgba(37,214,160,.10));margin:8px 0 6px}
+.rw-hero h2{margin:0 0 8px;font-size:clamp(1.4rem,4vw,2rem);line-height:1.15}
+.rw-hero p{margin:0 0 14px;color:var(--muted);line-height:1.6}
+.rw-h{margin:28px 0 12px;font-size:1.2rem}
+.rw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rw-chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);font-weight:700;font-size:.9rem}
+.rw-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:rw}
+.rw-steps li{counter-increment:rw;display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.rw-steps li:before{content:counter(rw);flex:0 0 34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;display:grid;place-items:center}
+.rw-steps b{display:block;margin-bottom:2px}
+.rw-steps span{color:var(--muted);font-size:.92rem;line-height:1.5}
+.rw-box{padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+.rw-box .rw-f{display:grid;gap:6px;margin:0 0 12px}
+.rw-box label{color:var(--muted);font-size:.85rem;font-weight:700}
+.rw-box input,.rw-box select,.rw-box textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:inherit}
+.rw-box textarea{min-height:84px;resize:vertical}
+.rw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.rw-grid{grid-template-columns:1fr}}
+.rw-note{color:var(--muted);font-size:.85rem;line-height:1.5;margin:10px 0 0}
+.rw-err{color:var(--danger);font-size:.85rem;min-height:1.1em;margin:0 0 8px}
+.rw-ok{background:#25d366!important;color:#06240f!important;width:100%}
+.rw-list{margin:0;padding-left:20px;color:var(--muted);line-height:1.7}
+</style>
 </head>
 <body><noscript><div style="padding:16px;font-family:Arial,sans-serif"><h1>GD Electric Motors - Rwanda</h1><p>Motor rewinding, electric motor repair, electric motors, fan motors, water pumps and spare parts. Call 0784661800 or WhatsApp us.</p><p>Dukora moteri (Rewinding), dukanasana moteri, tugurisha moteri, pompe z'amazi n'ibindi bikoresho. Duhamagare kuri 0784661800.</p></div></noscript>
 <header class="topbar">
@@ -1820,6 +1850,17 @@ h2.pd-title{line-height:1.2}
     <section class="section">
       <div class="section-heading"><h2 data-en="Shop by category" data-rw="Gura ukurikije ibyiciro">Shop by category</h2><button class="text-link" onclick="showView('categories')" data-en="All categories →" data-rw="Ibyiciro byose →">All categories →</button></div>
       <div class="categories" id="homeCategories"></div>
+    </section>
+
+    <section class="section" id="rwPromo">
+      <div class="rw-promo">
+        <div class="rw-ico" aria-hidden="true">🔧</div>
+        <div class="rw-txt">
+          <h2 data-en="Motor repair &amp; rewinding" data-rw="Gusana no gusubiza amashanyarazi mu mamoteri">Motor repair &amp; rewinding</h2>
+          <p data-en="See how it works and request a price in minutes." data-rw="Reba uko bikorwa, usabe igiciro mu minota mike.">See how it works and request a price in minutes.</p>
+        </div>
+        <button class="primary" type="button" onclick="showView('rewinding')" data-en="How it works →" data-rw="Uko bikorwa →">How it works →</button>
+      </div>
     </section>
 
     <section class="section" id="servicesSection">
@@ -1917,6 +1958,64 @@ h2.pd-title{line-height:1.2}
   <section id="view-shop" class="view">
     <button class="text-link" onclick="showView('home')" data-en="← Back to home" data-rw="← Subira ahabanza">← Back to home</button>
     <div id="shopPage"></div>
+  </section>
+
+  <section id="view-rewinding" class="view">
+    <button class="text-link" onclick="showView('home')" data-en="← Back to home" data-rw="← Subira ahabanza">← Back to home</button>
+    <div class="rw-page">
+      <div class="rw-hero">
+        <h2 data-en="🔧 Motor repair &amp; rewinding" data-rw="🔧 Gusana no gusubiza amashanyarazi mu mamoteri">🔧 Motor repair &amp; rewinding</h2>
+        <p data-en="Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work." data-rw="Moteri yatwitse, ivuza urusaku cyangwa ntabwo ifata? Tugezeho moteri yawe, tuyipime, tuyisubize amashanyarazi, tuyikugarurire ikora.">Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work.</p>
+        <button class="primary" type="button" onclick="document.getElementById('rwForm').scrollIntoView({behavior:'smooth'})" data-en="Request a price" data-rw="Saba igiciro">Request a price</button>
+      </div>
+
+      <h3 class="rw-h" data-en="What we work on" data-rw="Ibyo dukoraho">What we work on</h3>
+      <div class="rw-chips">
+        <span data-en="Single-phase motors" data-rw="Moteri za single-phase">Single-phase motors</span>
+        <span data-en="Three-phase motors" data-rw="Moteri za three-phase">Three-phase motors</span>
+        <span data-en="Water pumps" data-rw="Pompe z'amazi">Water pumps</span>
+        <span data-en="Generators" data-rw="Generateri">Generators</span>
+        <span data-en="Other electric motors" data-rw="Izindi moteri z'amashanyarazi">Other electric motors</span>
+      </div>
+
+      <h3 class="rw-h" data-en="How it works" data-rw="Uko bikorwa">How it works</h3>
+      <ol class="rw-steps">
+        <li><div><b data-en="Bring or send us your motor" data-rw="Tuzanire cyangwa utubwire moteri yawe">Bring or send us your motor</b><span data-en="Visit us, or message us on WhatsApp with a photo of the motor and its nameplate." data-rw="Utugereho, cyangwa utwandikire kuri WhatsApp ushyiremo ifoto ya moteri n'akarango kayo (nameplate).">Visit us, or message us on WhatsApp with a photo of the motor and its nameplate.</span></div></li>
+        <li><div><b data-en="We test and find the fault" data-rw="Turayipima tukamenya ikibazo">We test and find the fault</b><span data-en="We check the windings, bearings and other parts to see what is wrong." data-rw="Dupima insinga (windings), bearings n'ibindi kugira ngo tumenye icyangiritse.">We check the windings, bearings and other parts to see what is wrong.</span></div></li>
+        <li><div><b data-en="You get a price" data-rw="Uhabwa igiciro">You get a price</b><span data-en="We explain the work needed and agree the price with you before we start." data-rw="Tukubwira akazi gakenewe, tukumvikana ku giciro mbere yo gutangira.">We explain the work needed and agree the price with you before we start.</span></div></li>
+        <li><div><b data-en="We rewind and repair" data-rw="Turayisubiza amashanyarazi tukayisana">We rewind and repair</b><span data-en="We rewind the motor, replace worn parts and test it." data-rw="Dusubiza insinga, duhindura ibyashaje, tukayipima.">We rewind the motor, replace worn parts and test it.</span></div></li>
+        <li><div><b data-en="Collect your motor" data-rw="Ufata moteri yawe">Collect your motor</b><span data-en="We tell you when it is ready, and you collect it working." data-rw="Tukubwira ko yarangiye, ukayifata ikora.">We tell you when it is ready, and you collect it working.</span></div></li>
+      </ol>
+
+      <h3 class="rw-h" data-en="Helpful to have ready" data-rw="Ibyafasha kwihutisha">Helpful to have ready</h3>
+      <ul class="rw-list">
+        <li data-en="A photo of the nameplate (power in kW/HP, voltage, speed)" data-rw="Ifoto y'akarango (nameplate): ingufu kuri kW/HP, voltage, umuvuduko">A photo of the nameplate (power in kW/HP, voltage, speed)</li>
+        <li data-en="What went wrong: smoke, burning smell, tripping, humming, not starting" data-rw="Ikibazo cyabaye: umwotsi, impumuro y'ikibatsi, kuzimya, urusaku, kutabasha gufata">What went wrong: smoke, burning smell, tripping, humming, not starting</li>
+      </ul>
+
+      <h3 class="rw-h" id="rwFormTitle" data-en="Request a price" data-rw="Saba igiciro">Request a price</h3>
+      <div class="rw-box" id="rwForm">
+        <div class="rw-grid">
+          <div class="rw-f"><label for="rwName" data-en="Your name" data-rw="Amazina yawe">Your name</label><input id="rwName" type="text" autocomplete="name" maxlength="80"></div>
+          <div class="rw-f"><label for="rwPhone" data-en="Phone / WhatsApp" data-rw="Telefoni / WhatsApp">Phone / WhatsApp</label><input id="rwPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="07..."></div>
+        </div>
+        <div class="rw-grid">
+          <div class="rw-f"><label for="rwType" data-en="Type of motor" data-rw="Ubwoko bwa moteri">Type of motor</label>
+            <select id="rwType">
+              <option value="Single-phase motor" data-en="Single-phase motor" data-rw="Moteri ya single-phase">Single-phase motor</option>
+              <option value="Three-phase motor" data-en="Three-phase motor" data-rw="Moteri ya three-phase">Three-phase motor</option>
+              <option value="Water pump" data-en="Water pump" data-rw="Pompe y'amazi">Water pump</option>
+              <option value="Generator" data-en="Generator" data-rw="Generateri">Generator</option>
+              <option value="Other / not sure" data-en="Other / not sure" data-rw="Ikindi / simbizi">Other / not sure</option>
+            </select></div>
+          <div class="rw-f"><label for="rwPower" data-en="Power (kW or HP, if known)" data-rw="Ingufu (kW cyangwa HP, niba uzizi)">Power (kW or HP, if known)</label><input id="rwPower" type="text" maxlength="30" placeholder="e.g. 3 kW / 5 HP"></div>
+        </div>
+        <div class="rw-f"><label for="rwProblem" data-en="What is the problem?" data-rw="Ikibazo ni ikihe?">What is the problem?</label><textarea id="rwProblem" maxlength="400" data-placeholder-en="e.g. burning smell, stopped suddenly, humming..." data-placeholder-rw="urugero: impumuro y'ikibatsi, yahagaze gitumo, ivuza urusaku..." placeholder="e.g. burning smell, stopped suddenly, humming..."></textarea></div>
+        <p class="rw-err" id="rwErr" role="alert"></p>
+        <button class="primary rw-ok" type="button" id="rwSend" data-en="🟢 Send request on WhatsApp" data-rw="🟢 Ohereza ubusabe kuri WhatsApp">🟢 Send request on WhatsApp</button>
+        <p class="rw-note" data-en="WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate." data-rw="WhatsApp izafunguka ubusabe bwawe bwamaze kwandikwa. Nyuma, ohereza kandi ifoto y'akarango ka moteri.">WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate.</p>
+      </div>
+    </div>
   </section>
 
   <section id="view-shopform" class="view">
@@ -6102,6 +6201,27 @@ window.gdOpenChat = function(){}; window.gdHintGo = function(){ if (window.gdHin
     d.showModal();
   };
   render(); setInterval(render, 2000);
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById("rwSend"); if (!btn) return;
+  btn.addEventListener("click", function(){
+    var g = function(i){ return (document.getElementById(i).value || "").trim(); };
+    var name = g("rwName"), phone = g("rwPhone"), type = g("rwType"), power = g("rwPower"), prob = g("rwProblem");
+    var err = document.getElementById("rwErr");
+    var rw = (document.documentElement.lang === "rw");
+    if (name.length < 2) { err.textContent = rw ? "Andika amazina yawe." : "Please enter your name."; return; }
+    if (phone.replace(/\D/g,"").length < 9) { err.textContent = rw ? "Andika nimero ya telefoni yemewe." : "Please enter a valid phone number."; return; }
+    err.textContent = "";
+    var sel = document.getElementById("rwType"), typeLabel = sel.options[sel.selectedIndex].value;
+    var msg = "Hello GD Electric Motor, I would like a price for motor repair / rewinding.\n" +
+      "Name: " + name + "\nPhone: " + phone + "\nMotor type: " + typeLabel +
+      (power ? "\nPower: " + power : "") + (prob ? "\nProblem: " + prob : "") +
+      "\nI will send a photo of the motor nameplate.";
+    try { gdTrack("rewinding_request"); } catch(e) {}
+    openWhatsApp(msg);
+  });
 })();
 </script>
 </body>
