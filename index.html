@@ -1817,6 +1817,14 @@ h2.pd-title{line-height:1.2}
 .rw-note{color:var(--muted);font-size:.85rem;line-height:1.5;margin:10px 0 0}
 .rw-err{color:var(--danger);font-size:.85rem;min-height:1.1em;margin:0 0 8px}
 .rw-ok{background:#25d366!important;color:#06240f!important;width:100%}
+.rw-save{width:100%}
+.rw-box input[type=file]{padding:10px}
+.rw-done{text-align:center}
+.rw-done[hidden]{display:none}
+.rw-done h3{margin:6px 0}
+.rw-done p{color:var(--muted);line-height:1.5;margin:0 0 14px}
+.rw-check{font-size:2.6rem;line-height:1}
+.rw-done .text-link{display:block;margin:12px auto 0}
 .rw-list{margin:0;padding-left:20px;color:var(--muted);line-height:1.7}
 </style>
 <style id="gdDesign2">
@@ -1905,7 +1913,7 @@ html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!importa
           <div class="rw-txt">
             <span class="rw-tag" data-en="SERVICE" data-rw="SERIVISI">SERVICE</span>
             <h2 data-en="Motor repair &amp; rewinding" data-rw="Gusana moteri (Rewinding)">Motor repair &amp; rewinding</h2>
-            <p data-en="Burnt or not starting? See how it works and request a price in minutes." data-rw="Moteri yawe yatwitse cyangwa ntikora? Reba uko tuyisana, hanyuma usabe igiciro.">Burnt or not starting? See how it works and request a price in minutes.</p>
+            <p data-en="Burnt or not starting? See how we repair it." data-rw="Moteri yatwitse cyangwa ntikora? Reba uko tuyisana.">Burnt or not starting? See how we repair it.</p>
           </div>
         </div>
         <div class="rw-flow" aria-hidden="true">
@@ -1914,7 +1922,7 @@ html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!importa
           <span data-en="Price" data-rw="Igiciro">Price</span><i>›</i>
           <span data-en="Repair" data-rw="Dusana">Repair</span>
         </div>
-        <button class="rw-cta" type="button" onclick="showView('rewinding')" data-en="How it works &amp; request a price →" data-rw="Reba uko bikorwa, usabe igiciro →">How it works &amp; request a price →</button>
+        <button class="rw-cta" type="button" onclick="showView('rewinding')" data-en="Request a repair →" data-rw="Saba tugukorere →">Request a repair →</button>
       </div>
     </section>
 
@@ -2021,7 +2029,7 @@ html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!importa
       <div class="rw-hero">
         <h2 data-en="🔧 Motor repair &amp; rewinding" data-rw="🔧 Gusana moteri (Rewinding)">🔧 Motor repair &amp; rewinding</h2>
         <p data-en="Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work." data-rw="Moteri yawe yatwitse, ivuga cyane cyangwa ntikora? Tuzanire, tuyipime, tuyisane, tuyiguhe ikora neza.">Burnt, humming or not starting? Bring us your motor and we will test it, rewind it and return it ready to work.</p>
-        <button class="primary" type="button" onclick="document.getElementById('rwForm').scrollIntoView({behavior:'smooth'})" data-en="Request a price" data-rw="Saba igiciro">Request a price</button>
+        <button class="primary" type="button" onclick="document.getElementById('rwForm').scrollIntoView({behavior:'smooth'})" data-en="Request a repair" data-rw="Saba tugukorere">Request a repair</button>
       </div>
 
       <h3 class="rw-h" data-en="What we work on" data-rw="Dusana iki?">What we work on</h3>
@@ -2048,7 +2056,7 @@ html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!importa
         <li data-en="What went wrong: smoke, burning smell, tripping, humming, not starting" data-rw="Ikibazo cyabaye: umwotsi, impumuro y'ikibatsi, kuzimya amashanyarazi, urusaku, cyangwa kutaka">What went wrong: smoke, burning smell, tripping, humming, not starting</li>
       </ul>
 
-      <h3 class="rw-h" id="rwFormTitle" data-en="Request a price" data-rw="Saba igiciro">Request a price</h3>
+      <h3 class="rw-h" id="rwFormTitle" data-en="Request a repair" data-rw="Saba tugukorere">Request a repair</h3>
       <div class="rw-box" id="rwForm">
         <div class="rw-grid">
           <div class="rw-f"><label for="rwName" data-en="Your name" data-rw="Amazina yawe">Your name</label><input id="rwName" type="text" autocomplete="name" maxlength="80"></div>
@@ -2063,12 +2071,20 @@ html[data-theme="dark"] .product.compact .card-cart{border-color:#111526!importa
               <option value="Generator" data-en="Generator" data-rw="Generateri">Generator</option>
               <option value="Other / not sure" data-en="Other / not sure" data-rw="Ikindi / simbizi">Other / not sure</option>
             </select></div>
-          <div class="rw-f"><label for="rwPower" data-en="Power (kW or HP, if known)" data-rw="Ingufu (kW cyangwa HP, niba uzizi)">Power (kW or HP, if known)</label><input id="rwPower" type="text" maxlength="30" placeholder="e.g. 3 kW / 5 HP"></div>
+          <div class="rw-f"><label for="rwPower" data-en="Power (kW or HP, if known)" data-rw="Ingufu (kW cyangwa HP, niba uzizi)">Power (kW or HP, if known)</label><input id="rwPower" type="text" maxlength="30" data-placeholder-en="e.g. 3 kW / 5 HP" data-placeholder-rw="urugero: 3 kW / 5 HP" placeholder="e.g. 3 kW / 5 HP"></div>
         </div>
         <div class="rw-f"><label for="rwProblem" data-en="What is the problem?" data-rw="Ikibazo ni ikihe?">What is the problem?</label><textarea id="rwProblem" maxlength="400" data-placeholder-en="e.g. burning smell, stopped suddenly, humming..." data-placeholder-rw="urugero: impumuro y'ikibatsi, yahagaze gitunguranye, ivuga cyane..." placeholder="e.g. burning smell, stopped suddenly, humming..."></textarea></div>
+        <div class="rw-f"><label for="rwPhoto" data-en="Motor photo (optional, but it helps us)" data-rw="Ifoto ya moteri (si ngombwa cyane, ariko idufasha)">Motor photo (optional, but it helps us)</label><input id="rwPhoto" type="file" accept="image/*"></div>
         <p class="rw-err" id="rwErr" role="alert"></p>
-        <button class="primary rw-ok" type="button" id="rwSend" data-en="🟢 Send request on WhatsApp" data-rw="🟢 Ohereza ubusabe kuri WhatsApp">🟢 Send request on WhatsApp</button>
-        <p class="rw-note" data-en="WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate." data-rw="WhatsApp iraza gufunguka ubusabe bwawe bwamaze kwandikwa. Nyuma yaho, ohereza kandi ifoto y'akarango ka moteri.">WhatsApp will open with your request filled in. Please also send a photo of the motor nameplate.</p>
+        <button class="primary rw-save" type="button" id="rwSave" data-en="📨 Submit request" data-rw="📨 Ohereza ubusabe">📨 Submit request</button>
+        <p class="rw-note" data-en="Your request is saved on our website and we will call you. You can also send it on WhatsApp afterwards." data-rw="Ubusabe bwawe bubikwa ku rubuga rwacu, tukaguhamagara. Nyuma ushobora no kubwohereza kuri WhatsApp.">Your request is saved on our website and we will call you. You can also send it on WhatsApp afterwards.</p>
+      </div>
+      <div class="rw-box rw-done" id="rwDone" hidden>
+        <div class="rw-check" aria-hidden="true">✅</div>
+        <h3 data-en="Request received!" data-rw="Ubusabe bwawe bwakiriwe!">Request received!</h3>
+        <p data-en="Thank you. We will call you soon on the number you gave us." data-rw="Murakoze. Tuzaguhamagara vuba kuri nimero watanze.">Thank you. We will call you soon on the number you gave us.</p>
+        <button class="primary rw-ok" type="button" id="rwWA" data-en="🟢 Also send on WhatsApp (optional)" data-rw="🟢 Ohereza no kuri WhatsApp (niba ubishaka)">🟢 Also send on WhatsApp (optional)</button>
+        <button class="text-link" type="button" id="rwAgain" data-en="Send another request" data-rw="Ohereza ubundi busabe">Send another request</button>
       </div>
     </div>
   </section>
@@ -2964,6 +2980,16 @@ window.gdSaveSvcCache=function(){try{var el=document.getElementById("servicesLis
   window.gdDeleteMiss = async id => { await deleteDoc(doc(db, "serviceRequests", String(id))); };
   window.gdSaveBotFaq = async data => { await setDoc(doc(db, "settings", "botFaq"), data); };
   window.gdSaveFooter = async data => { await setDoc(doc(db, "settings", "footerInfo"), data); };
+  window.gdSaveRewinding = async (info, file) => {
+    let imageUrl = "";
+    if (file) { try { imageUrl = await uploadToCloudinary(file); } catch (e) { console.warn("Photo upload failed, saving without photo", e); } }
+    const rec = { name: String(info.name).slice(0, 80), phone: info.phone, serviceName: "🔧 Gusana moteri (Rewinding)", details: String(info.details || "").slice(0, 500), status: "new", createdAt: Date.now() };
+    if (currentUser) { rec.userId = currentUser.uid; rec.email = currentUser.email || ""; }
+    const col = collection(db, "serviceRequests");
+    try { await addDoc(col, imageUrl ? Object.assign({}, rec, { imageUrl }) : rec); }
+    catch (e) { if (!imageUrl) throw e; await addDoc(col, Object.assign({}, rec, { details: (rec.details + "\n📷 Ifoto: " + imageUrl).slice(0, 700) })); }
+    return imageUrl;
+  };
   window.gdBotCallback = async (name, phone, note) => {
     const d = { name: String(name).slice(0, 80), phone, serviceName: "📞 Asabye guhamagarwa (Baza)", details: String(note || "").slice(0, 500), status: "new", createdAt: Date.now() };
     if (currentUser) { d.userId = currentUser.uid; d.email = currentUser.email || ""; }
@@ -6262,22 +6288,49 @@ window.gdOpenChat = function(){}; window.gdHintGo = function(){ if (window.gdHin
 </script>
 <script>
 (function(){
-  var btn = document.getElementById("rwSend"); if (!btn) return;
-  btn.addEventListener("click", function(){
-    var g = function(i){ return (document.getElementById(i).value || "").trim(); };
-    var name = g("rwName"), phone = g("rwPhone"), type = g("rwType"), power = g("rwPower"), prob = g("rwProblem");
-    var err = document.getElementById("rwErr");
-    var rw = (document.documentElement.lang === "rw");
-    if (name.length < 2) { err.textContent = rw ? "Andika amazina yawe." : "Please enter your name."; return; }
-    if (phone.replace(/\D/g,"").length < 9) { err.textContent = rw ? "Andika nimero ya telefoni yemewe." : "Please enter a valid phone number."; return; }
-    err.textContent = "";
-    var sel = document.getElementById("rwType"), typeLabel = sel.options[sel.selectedIndex].value;
-    var msg = "Hello GD Electric Motor, I would like a price for motor repair / rewinding.\n" +
-      "Name: " + name + "\nPhone: " + phone + "\nMotor type: " + typeLabel +
-      (power ? "\nPower: " + power : "") + (prob ? "\nProblem: " + prob : "") +
+  var save = document.getElementById("rwSave"); if (!save) return;
+  var form = document.getElementById("rwForm"), done = document.getElementById("rwDone"), err = document.getElementById("rwErr"), last = null;
+  var g = function(i){ return (document.getElementById(i).value || "").trim(); };
+  function waText(d){
+    return "Hello GD Electric Motor, I would like a price for motor repair / rewinding.\n" +
+      "Name: " + d.name + "\nPhone: " + d.phone + "\nMotor type: " + d.type +
+      (d.power ? "\nPower: " + d.power : "") + (d.prob ? "\nProblem: " + d.prob : "") +
       "\nI will send a photo of the motor nameplate.";
-    try { gdTrack("rewinding_request"); } catch(e) {}
-    openWhatsApp(msg);
+  }
+  function showDone(ok){
+    form.hidden = true; done.hidden = false; done.scrollIntoView({behavior:"smooth", block:"center"});
+    done.querySelector(".rw-check").textContent = ok ? "✅" : "⚠️";
+    document.getElementById("rwWA").textContent = ok ? t("🟢 Also send on WhatsApp (optional)", "🟢 Ohereza no kuri WhatsApp (niba ubishaka)") : t("🟢 Send on WhatsApp", "🟢 Ohereza kuri WhatsApp");
+    if (!ok) { done.querySelector("h3").textContent = t("We could not save your request", "Ntibyakunze kubika ubusabe bwawe"); done.querySelector("p").textContent = t("Please send it on WhatsApp instead, so we can help you.", "Nyamuneka ububwire kuri WhatsApp, tukugire inama."); }
+  }
+  save.addEventListener("click", async function(){
+    var d = { name: g("rwName"), phone: g("rwPhone"), type: document.getElementById("rwType").value, power: g("rwPower"), prob: g("rwProblem") };
+    if (d.name.length < 2) { err.textContent = t("Please enter your name.", "Andika amazina yawe."); return; }
+    var bad = window.gdPhoneCheck ? window.gdPhoneCheck(d.phone) : (d.phone.replace(/\D/g,"").length < 9 ? t("Please enter a valid phone number.", "Andika nimero ya telefoni yemewe.") : "");
+    if (bad) { err.textContent = bad; return; }
+    err.textContent = "";
+    d.phone = d.phone.replace(/\D/g, ""); last = d;
+    var label = save.textContent; save.disabled = true; save.textContent = t("Sending...", "Birohereza...");
+    var details = "Ubwoko: " + d.type + (d.power ? " | Ingufu: " + d.power : "") + (d.prob ? " | Ikibazo: " + d.prob : "");
+    var file = document.getElementById("rwPhoto").files && document.getElementById("rwPhoto").files[0];
+    try {
+      if (!window.gdSaveRewinding) throw new Error("not ready");
+      await window.gdSaveRewinding({ name: d.name, phone: d.phone, details: details }, file);
+      try { gdTrack("rewinding_request"); } catch(e) {}
+      showDone(true);
+    } catch (e) {
+      console.warn("Rewinding request not saved:", e);
+      showDone(false);
+    }
+    save.disabled = false; save.textContent = label;
+  });
+  document.getElementById("rwWA").addEventListener("click", function(){ if (last) openWhatsApp(waText(last)); });
+  document.getElementById("rwAgain").addEventListener("click", function(){
+    ["rwName","rwPhone","rwPower","rwProblem"].forEach(function(i){ document.getElementById(i).value = ""; });
+    document.getElementById("rwPhoto").value = "";
+    done.hidden = true; form.hidden = false; form.scrollIntoView({behavior:"smooth", block:"start"});
+    done.querySelector("h3").textContent = t("Request received!", "Ubusabe bwawe bwakiriwe!");
+    done.querySelector("p").textContent = t("Thank you. We will call you soon on the number you gave us.", "Murakoze. Tuzaguhamagara vuba kuri nimero watanze.");
   });
 })();
 </script>
