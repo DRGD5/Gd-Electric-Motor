@@ -1,0 +1,114 @@
+<!doctype html><html lang="rw"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>GD Branch</title><style>
+:root{--n:#10243e;--o:#e8720c;--bg:#eef1f5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--n)}
+[hidden]{display:none!important}
+header{background:var(--n);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--o)}
+main,.box{max-width:620px;margin:auto;padding:14px 14px 90px}
+input,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #bcc5d1}
+input{width:100%;margin:5px 0;background:#fff}
+button{background:var(--o);border-color:var(--o);color:#10243e;font-weight:700}
+button.s{background:#fff;border-color:#bcc5d1}
+.row{background:#fff;border-radius:8px;padding:12px;margin:8px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row small{display:block;color:#56657a}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ccd3dd}
+nav button{flex:1;background:#fff;border:0;border-radius:0;font-size:13px;padding:16px 2px}
+nav button.on{background:var(--n);color:#fff}
+</style></head><body>
+<header><strong>GD Branch</strong><button id="out" class="s" hidden>Sohoka</button></header>
+<form id="login" class="box"><h2>Injira</h2>
+<input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required>
+<button>Injira</button></form>
+<div id="denied" class="box" hidden><p>Nturemererwa. Ohereza iyi code kuri nyiri ubucuruzi:</p><p><b id="uid"></b></p></div>
+<div id="app" hidden><main>
+<section id="sell"><h2>Commande nshya</h2><input id="cn" placeholder="Izina ry'umukiriya"><input id="cp" type="tel" placeholder="Telefoni">
+<div id="pick"></div><div class="row"><b id="total">0 RWF</b><button id="save">Bika commande</button></div></section>
+<section id="stock" hidden><h2>Ibicuruzwa na stock</h2>
+<form id="add" hidden><input id="pn" placeholder="Izina ry'igicuruzwa" required><input id="pp" type="number" min="0" step="1" placeholder="Igiciro (RWF)" required><input id="ps" type="number" min="0" step="1" placeholder="Umubare uri muri stock" required><button>Ongeramo</button></form>
+<div id="plist"></div></section>
+<section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
+<section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
+<div id="staff" hidden></div>
+</main><nav>
+<button data-v="sell" class="on">Gucuruza</button><button data-v="stock">Stock</button>
+<button data-v="new">Kugenzura <b id="n1"></b></button><button data-v="verified">Gupakira <b id="n2"></b></button></nav></div>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.0.0/firebase-";
+const {initializeApp}=await import(V+"app.js");
+const A=await import(V+"auth.js"),F=await import(V+"firestore.js");
+const app=initializeApp({apiKey:"AIzaSyBxazRYoL06ufQcdAv5WNySmcqmXF7_z_E",authDomain:"gd-electric-motor.firebaseapp.com",projectId:"gd-electric-motor",appId:"1:634087717653:web:f685c70d1970f4dc33c71c"});
+const auth=A.getAuth(app),db=F.getFirestore(app),$=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const money=n=>Number(n).toLocaleString("en-US")+" RWF";
+let products=[],orders=[],cart={},owner=false,unsubs=[];
+const fail=e=>alert("Byanze: "+(e.code||e.message));
+function drawCart(){
+  $("total").textContent=money(products.reduce((t,p)=>t+p.price*(cart[p.id]||0),0));
+}
+function draw(){
+  $("pick").innerHTML=products.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><small>${money(p.price)}, hasigaye ${p.stock}</small></div><input style="width:80px" type="number" min="0" max="${p.stock}" data-q="${p.id}" value="${cart[p.id]||""}" placeholder="0"></div>`).join("")||"<p>Nta bicuruzwa. Banza ubyongere muri Stock.</p>";
+  $("plist").innerHTML=products.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><small>${money(p.price)}, stock ${p.stock}</small></div><button class="s" data-in="${p.id}">Ongera stock</button></div>`).join("");
+  drawCart();
+}
+function drawOrders(){
+  for(const s of ["new","verified","packed"]){
+    $("l-"+s).innerHTML=orders.filter(o=>o.status===s).map(o=>`<div class="row"><div><b>${esc(o.customer)}</b><small>${esc(o.phone)}</small>${o.items.map(i=>`<small>${i.qty} × ${esc(i.name)}</small>`).join("")}<b>${money(o.total)}</b></div><div>${s==="new"?`<button data-go="${o.id}" data-s="verified">Byagenzuwe</button>`:s==="verified"?`<button data-go="${o.id}" data-s="packed">Byapakiwe</button>`:""} ${owner&&s!=="packed"?`<button class="s" data-x="${o.id}">Hagarika</button>`:""}</div></div>`).join("")||"<p>Nta commande.</p>";
+  }
+  $("n1").textContent=orders.filter(o=>o.status==="new").length||"";
+  $("n2").textContent=orders.filter(o=>o.status==="verified").length||"";
+}
+$("login").onsubmit=e=>{e.preventDefault();A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value).catch(fail)};
+$("out").onclick=()=>A.signOut(auth);
+A.onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
+  $("login").hidden=!!u;$("out").hidden=!u;$("app").hidden=$("denied").hidden=true;
+  if(!u)return;
+  owner=u.email==="gady22th@gmail.com";
+  try{
+    if(!owner&&!(await F.getDoc(F.doc(db,"ishamiStaff",u.uid))).exists()){$("uid").textContent=u.uid;$("denied").hidden=false;return}
+  }catch(e){return fail(e)}
+  $("app").hidden=false;$("add").hidden=$("staff").hidden=!owner;
+  $("staff").dataset.owner=owner;
+  const watch=(n,cb)=>unsubs.push(F.onSnapshot(F.collection(db,n),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),fail));
+  watch("ishamiProducts",l=>{products=l;draw()});
+  watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
+});
+$("staff").innerHTML='<h3>Emerera umukozi</h3><input id="su" placeholder="Code yahawe umukozi"><button id="sa">Emerera</button>';
+$("stock").append($("staff"));
+$("sa").onclick=async()=>{const id=$("su").value.trim();if(!id)return;try{await F.setDoc(F.doc(db,"ishamiStaff",id),{at:Date.now()});$("su").value="";alert("Yemerewe")}catch(e){fail(e)}};
+$("add").onsubmit=async e=>{e.preventDefault();try{await F.addDoc(F.collection(db,"ishamiProducts"),{name:$("pn").value.trim(),price:+$("pp").value,stock:parseInt($("ps").value)});e.target.reset()}catch(x){fail(x)}};
+$("pick").oninput=e=>{const id=e.target.dataset.q;if(id){cart[id]=Math.max(0,parseInt(e.target.value)||0);drawCart()}};
+$("save").onclick=async()=>{
+  const customer=$("cn").value.trim(),phone=$("cp").value.trim(),ids=Object.keys(cart).filter(i=>cart[i]>0);
+  if(!customer||!ids.length)return alert("Andika umukiriya, uhitemo n'ibicuruzwa.");
+  $("save").disabled=true;
+  try{
+    await F.runTransaction(db,async t=>{
+      const refs=ids.map(i=>F.doc(db,"ishamiProducts",i)),snaps=[];
+      for(const r of refs)snaps.push(await t.get(r));
+      const items=snaps.map((s,k)=>{const p=s.data(),qty=cart[ids[k]];if(!p||p.stock<qty)throw new Error("Stock ntihagije: "+(p?p.name:""));return{id:ids[k],name:p.name,price:p.price,qty,stock:p.stock}});
+      items.forEach((i,k)=>{t.update(refs[k],{stock:i.stock-i.qty});delete i.stock});
+      t.set(F.doc(F.collection(db,"ishamiOrders")),{customer,phone,items,total:items.reduce((a,i)=>a+i.price*i.qty,0),status:"new",by:auth.currentUser.uid,createdAt:Date.now()});
+    });
+    cart={};$("cn").value=$("cp").value="";draw();alert("Commande yabitswe");
+  }catch(e){fail(e)}
+  $("save").disabled=false;
+};
+document.addEventListener("click",async e=>{
+  const d=e.target.closest("button")?.dataset;if(!d)return;
+  try{
+    if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}}
+    if(d.in){const n=parseInt(prompt("Wongeyeho bingahe?"));if(n>0)await F.updateDoc(F.doc(db,"ishamiProducts",d.in),{stock:F.increment(n)})}
+    if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
+    if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
+      const r=F.doc(db,"ishamiOrders",d.x),o=(await t.get(r)).data();
+      if(o.status==="cancelled")return;
+      const refs=o.items.map(i=>F.doc(db,"ishamiProducts",i.id)),s=[];
+      for(const x of refs)s.push(await t.get(x));
+      s.forEach((x,k)=>x.exists()&&t.update(refs[k],{stock:x.data().stock+o.items[k].qty}));
+      t.update(r,{status:"cancelled"});
+    });
+  }catch(x){fail(x)}
+});
+</script></body></html>
