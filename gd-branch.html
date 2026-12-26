@@ -27,12 +27,20 @@ nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6
 .dark{--bg:#0f1520;color-scheme:dark}.dark body{color:#e6edf7}
 .dark :is(header,.row,input,nav,nav button,.grid button,button.s){background:#1a2435;color:#e6edf7;border-color:#35435a}
 .dark nav button.on{background:#2457a6}.dark small{color:#a9b7cc}
+.card{margin:24px 12px;background:#fff;border-top:6px solid var(--o);border-radius:20px;padding:24px 18px;box-shadow:0 6px 24px #0002;text-align:center}
+@media(min-width:500px){.card{max-width:440px;margin:24px auto}}
+.pw{position:relative}.pw span{position:absolute;right:14px;top:17px}.card label{display:block;text-align:left;margin:8px 0 14px}.card label input{width:auto}
+.wide{width:100%}.card a{display:block;margin-top:18px;color:var(--o);font-weight:600}
+.dark .card{background:#1a2435}
 </style></head><body>
-<header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
-<form id="login" class="box"><h2>Injira</h2>
-<input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required>
-<button>Injira</button></form>
-<div id="denied" class="box" hidden><p>Nturemererwa. Ohereza iyi code kuri nyiri ubucuruzi:</p><p><b id="uid"></b></p></div>
+<header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
+<form id="login" class="box card"><h2>Injira</h2>
+<div id="lf"><input id="em" type="email" placeholder="Email"><div class="pw"><input id="pw" type="password" placeholder="Password"><span data-eye="pw">👁️</span></div>
+<label><input id="rem" type="checkbox" checked> Unyibuke</label><button class="wide">Injira</button>
+<a data-f="forgot">Wibagiwe password?</a><a data-f="reg">Nta konti ufite? Fungura konti</a></div>
+<div id="rf" hidden><input id="rn" placeholder="Amazina yawe"><input id="re" type="email" placeholder="Email"><div class="pw"><input id="rp" type="password" placeholder="Password (inyuguti 6 nibura)"><span data-eye="rp">👁️</span></div>
+<button type="button" id="reg" class="wide">Fungura konti</button><a data-f="back">Usanzwe ufite konti? Injira</a></div></form>
+<div id="denied" class="box" hidden><h2>Utegereje kwemezwa</h2><p>Ubusabe bwawe bwoherejwe. Nyiri ubucuruzi namara kubwemeza, kanda hasi.</p><button onclick="location.reload()">Ongera urebe</button></div>
 <div id="app" hidden><div class="where">Uri muri <b>GD BRANCH</b></div><main>
 <section id="home"><div class="hero"><h2 id="hi"></h2>Curuza, kurikirana kandi ucunge commande za GD Branch.</div><h3>Ibyihuse</h3><div class="grid">
 <button data-v="sell"><span>🛒</span>Gucuruza</button><button data-v="new"><span>🔍</span>Kugenzura</button>
@@ -45,8 +53,76 @@ nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6
 <section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
 <section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
 <div id="staff" hidden></div>
-</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock</button>
+</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock <b id="n3"></b></button>
 <button data-v="new"><span>🔍</span>Kugenzura <b id="n1"></b></button><button data-v="verified"><span>🗃️</span>Gupakira <b id="n2"></b></button></nav></div>
+<script>
+const EN=Object.fromEntries(`Injira|Sign in
+Unyibuke|Remember me
+Wibagiwe password?|Forgot password?
+Nta konti ufite? Fungura konti|No account? Register
+Usanzwe ufite konti? Injira|Already have an account? Sign in
+Fungura konti|Register
+Amazina yawe|Your full name
+Password (inyuguti 6 nibura)|Password (at least 6 characters)
+Sohoka|Log out
+Utegereje kwemezwa|Waiting for approval
+Ubusabe bwawe bwoherejwe. Nyiri ubucuruzi namara kubwemeza, kanda hasi.|Your request was sent. Once the owner approves it, tap below.
+Ongera urebe|Check again
+Uri muri|You are in
+Curuza, kurikirana kandi ucunge commande za GD Branch.|Sell, track and manage GD Branch orders.
+Ibyihuse|Quick access
+Ahabanza|Home
+Gucuruza|Sell
+Kugenzura|Verify
+Gupakira|Packing
+Commande nshya|New order
+Izina ry'umukiriya|Customer name
+Telefoni|Phone
+Bika commande|Save order
+Ibicuruzwa na stock|Products and stock
+Izina ry'igicuruzwa|Product name
+Igiciro (RWF)|Price (RWF)
+Umubare uri muri stock|Quantity in stock
+Ongeramo|Add
+Ongera stock|Add stock
+Zapakiwe|Packed
+Byagenzuwe|Verified
+Byapakiwe|Packed
+Hagarika|Cancel
+Nta commande.|No orders.
+Nta bicuruzwa. Banza ubyongere muri Stock.|No products yet. Add them in Stock first.
+Abasaba kwinjira|Access requests
+Abakozi|Staff
+Emera|Approve
+Anga|Reject
+Kuraho|Remove
+Nta busabe bushya.|No new requests.
+Nta mukozi.|No staff yet.
+Andika amazina yawe.|Enter your name.
+Banza wandike email yawe.|Enter your email first.
+Niba iyo email ifite konti, urabona link. Reba no muri Spam.|If that email has an account, you will get a link. Check Spam too.
+Andika umukiriya, uhitemo n'ibicuruzwa.|Enter the customer and choose products.
+Commande yabitswe|Order saved
+Wongeyeho bingahe?|How many are you adding?
+Guhagarika iyi commande? Stock irasubizwa.|Cancel this order? Stock will be returned.
+Kwanga ubu busabe?|Reject this request?
+Kuraho uyu mukozi?|Remove this staff member?`.split("\n").map(l=>l.split("|")));
+let pref=false;try{pref=localStorage.gdLang==="en"}catch(e){}
+let en=true;
+const tr=s=>{if(!en)return s;const k=String(s).trim();if(EN[k])return String(s).replace(k,()=>EN[k]);
+  return String(s).replace(/^Mwaramutse/,"Good morning").replace(/^Mwiriwe/,"Good evening").replace(/^Byanze:/,"Failed:").replace(/^Stock ntihagije:/,"Not enough stock:").replace(/ RWF, hasigaye (\d+)$/," RWF, $1 left")};
+function paint(n){
+  if(n.nodeType===3){if(n._o===undefined)n._o=n.nodeValue;n.nodeValue=tr(n._o);return}
+  if(n.placeholder){n._p??=n.placeholder;n.placeholder=tr(n._p)}
+  if(n.tagName!=="SCRIPT"&&n.tagName!=="STYLE")n.childNodes.forEach(paint);
+}
+for(const f of ["alert","confirm","prompt"]){const o=window[f].bind(window);window[f]=m=>o(tr(m))}
+const setLang=()=>{paint(document.body);lang.textContent=en?"RW":"EN";document.documentElement.lang=en?"en":"rw"};
+new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n!==lang.firstChild&&n.parentNode!==lang)paint(n)}))).observe(document.body,{childList:true,subtree:true});
+window.inApp=v=>{lang.hidden=!v;en=v?pref:true;setLang()};
+lang.onclick=()=>{pref=en=!en;try{localStorage.gdLang=en?"en":"rw"}catch(e){}setLang()};
+setLang();
+</script>
 <script type="module">
 const V="https://www.gstatic.com/firebasejs/13.0.0/firebase-";
 const {initializeApp}=await import(V+"app.js");
@@ -72,31 +148,46 @@ function drawOrders(){
   $("n1").textContent=orders.filter(o=>o.status==="new").length||"";
   $("n2").textContent=orders.filter(o=>o.status==="verified").length||"";
 }
-$("login").onsubmit=e=>{e.preventDefault();A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value).catch(fail)};
+$("login").onsubmit=e=>{e.preventDefault();if(!$("rf").hidden)return $("reg").click();
+A.setPersistence(auth,$("rem").checked?A.browserLocalPersistence:A.browserSessionPersistence).then(()=>A.signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)).catch(fail)};
 const dark=v=>document.documentElement.classList.toggle("dark",v);
 try{dark(localStorage.gdDark==="1")}catch(e){}
 $("theme").onclick=()=>{const v=!document.documentElement.classList.contains("dark");dark(v);try{localStorage.gdDark=v?"1":"0"}catch(e){}};
+$("login").onclick=async e=>{const d=e.target.dataset;
+  if(d.eye){const i=$(d.eye);i.type=i.type==="password"?"text":"password"}
+  if(d.f==="reg"||d.f==="back"){$("rf").hidden=d.f==="back";$("lf").hidden=d.f==="reg";$("login").querySelector("h2").textContent=d.f==="reg"?"Fungura konti":"Injira"}
+  if(d.f==="forgot"){const m=$("em").value.trim();if(!m)return alert("Banza wandike email yawe.");try{await A.sendPasswordResetEmail(auth,m);alert("Niba iyo email ifite konti, urabona link. Reba no muri Spam.")}catch(x){fail(x)}}
+};
 $("out").onclick=()=>A.signOut(auth);
 A.onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
+  inApp(false);unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
   $("login").hidden=!!u;$("out").hidden=!u;$("app").hidden=$("denied").hidden=true;
   if(!u)return;
   owner=u.email==="gady22th@gmail.com";
   try{
-    if(!owner&&!(await F.getDoc(F.doc(db,"ishamiStaff",u.uid))).exists()){$("uid").textContent=u.uid;$("denied").hidden=false;return}
+    if(!owner&&!(await F.getDoc(F.doc(db,"ishamiStaff",u.uid))).exists()){
+      const r=F.doc(db,"ishamiRequests",u.uid);
+      if(!(await F.getDoc(r)).exists())await F.setDoc(r,{name:(newName||u.displayName||u.email).slice(0,100),email:u.email,at:Date.now()});
+      $("denied").hidden=false;return}
   }catch(e){return fail(e)}
   let name=u.displayName;
   try{name=(await F.getDoc(F.doc(db,"users",u.uid))).data()?.name||name}catch(e){}
   $("hi").textContent=(new Date().getHours()<12?"Mwaramutse":"Mwiriwe")+(name?", "+name:"");
-  $("app").hidden=false;$("add").hidden=$("staff").hidden=!owner;
+  $("app").hidden=false;inApp(true);$("add").hidden=$("staff").hidden=!owner;
   $("staff").dataset.owner=owner;
   const watch=(n,cb)=>unsubs.push(F.onSnapshot(F.collection(db,n),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),fail));
+  if(owner){
+    watch("ishamiRequests",l=>{$("reqs").innerHTML=l.map(r=>`<div class="row"><div><b>${esc(r.name)}</b><small>${esc(r.email)}</small></div><div><button data-ok="${r.id}" data-name="${esc(r.name)}" data-mail="${esc(r.email)}">Emera</button> <button class="s" data-no="${r.id}">Anga</button></div></div>`).join("")||"<p>Nta busabe bushya.</p>";$("n3").textContent=l.length||""});
+    watch("ishamiStaff",l=>{$("team").innerHTML=l.map(m=>`<div class="row"><div><b>${esc(m.name||m.id)}</b><small>${esc(m.email)}</small></div><button class="s" data-rm="${m.id}">Kuraho</button></div>`).join("")||"<p>Nta mukozi.</p>"});
+  }
   watch("ishamiProducts",l=>{products=l;draw()});
   watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
 });
-$("staff").innerHTML='<h3>Emerera umukozi</h3><input id="su" placeholder="Code yahawe umukozi"><button id="sa">Emerera</button>';
+$("staff").innerHTML='<h3>Abasaba kwinjira</h3><div id="reqs"></div><h3>Abakozi</h3><div id="team"></div>';
 $("stock").append($("staff"));
-$("sa").onclick=async()=>{const id=$("su").value.trim();if(!id)return;try{await F.setDoc(F.doc(db,"ishamiStaff",id),{at:Date.now()});$("su").value="";alert("Yemerewe")}catch(e){fail(e)}};
+let newName="";
+$("reg").onclick=async()=>{const n=$("rn").value.trim();if(n.length<2)return alert("Andika amazina yawe.");newName=n;
+  try{const c=await A.createUserWithEmailAndPassword(auth,$("re").value.trim(),$("rp").value);await A.updateProfile(c.user,{displayName:n})}catch(e){fail(e)}};
 $("add").onsubmit=async e=>{e.preventDefault();try{await F.addDoc(F.collection(db,"ishamiProducts"),{name:$("pn").value.trim(),price:+$("pp").value,stock:parseInt($("ps").value)});e.target.reset()}catch(x){fail(x)}};
 $("pick").oninput=e=>{const id=e.target.dataset.q;if(id){cart[id]=Math.max(0,parseInt(e.target.value)||0);drawCart()}};
 $("save").onclick=async()=>{
@@ -120,6 +211,9 @@ document.addEventListener("click",async e=>{
   try{
     if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}scrollTo(0,0)}
     if(d.in){const n=parseInt(prompt("Wongeyeho bingahe?"));if(n>0)await F.updateDoc(F.doc(db,"ishamiProducts",d.in),{stock:F.increment(n)})}
+    if(d.ok){await F.setDoc(F.doc(db,"ishamiStaff",d.ok),{name:d.name,email:d.mail,at:Date.now()});await F.deleteDoc(F.doc(db,"ishamiRequests",d.ok))}
+    if(d.no&&confirm("Kwanga ubu busabe?"))await F.deleteDoc(F.doc(db,"ishamiRequests",d.no));
+    if(d.rm&&confirm("Kuraho uyu mukozi?"))await F.deleteDoc(F.doc(db,"ishamiStaff",d.rm));
     if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
     if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
       const r=F.doc(db,"ishamiOrders",d.x),o=(await t.get(r)).data();
