@@ -1,5 +1,5 @@
 <!doctype html><html lang="rw"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow">
 <title>GD Branch</title><style>
 :root{--n:#10243e;--o:#e8720c;--bg:#eef1f5}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--n)}
@@ -15,14 +15,29 @@ button.s{background:#fff;border-color:#bcc5d1}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ccd3dd}
 nav button{flex:1;background:#fff;border:0;border-radius:0;font-size:13px;padding:16px 2px}
 nav button.on{background:var(--n);color:#fff}
+header{background:#fff;color:var(--n);border-bottom:1px solid #ccd3dd;flex-wrap:wrap;gap:10px}
+.brand{display:flex;gap:12px;align-items:center}.logo{background:var(--n);color:var(--o);font-weight:800;font-size:22px;border-radius:12px;padding:12px}
+.brand small{display:block;color:#56657a}header button{border-radius:30px}
+.where{background:var(--n);color:#fff;padding:12px 16px}
+.hero{background:linear-gradient(135deg,#10243e,#2457a6);color:#fff;border-radius:22px;padding:24px;border-bottom:5px solid var(--o)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{background:#fff;border:1px solid #bcc5d1;border-radius:16px;padding:22px 8px;color:var(--n)}
+.grid span,nav span{display:block;font-size:30px;margin-bottom:6px}nav span{font-size:20px;margin:0}
+nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6px}
+.dark{--bg:#0f1520;color-scheme:dark}.dark body{color:#e6edf7}
+.dark :is(header,.row,input,nav,nav button,.grid button,button.s){background:#1a2435;color:#e6edf7;border-color:#35435a}
+.dark nav button.on{background:#2457a6}.dark small{color:#a9b7cc}
 </style></head><body>
-<header><strong>GD Branch</strong><button id="out" class="s" hidden>Sohoka</button></header>
+<header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
 <form id="login" class="box"><h2>Injira</h2>
 <input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required>
 <button>Injira</button></form>
 <div id="denied" class="box" hidden><p>Nturemererwa. Ohereza iyi code kuri nyiri ubucuruzi:</p><p><b id="uid"></b></p></div>
-<div id="app" hidden><main>
-<section id="sell"><h2>Commande nshya</h2><input id="cn" placeholder="Izina ry'umukiriya"><input id="cp" type="tel" placeholder="Telefoni">
+<div id="app" hidden><div class="where">Uri muri <b>GD BRANCH</b></div><main>
+<section id="home"><div class="hero"><h2 id="hi"></h2>Curuza, kurikirana kandi ucunge commande za GD Branch.</div><h3>Ibyihuse</h3><div class="grid">
+<button data-v="sell"><span>🛒</span>Gucuruza</button><button data-v="new"><span>🔍</span>Kugenzura</button>
+<button data-v="stock"><span>📦</span>Stock</button><button data-v="verified"><span>🗃️</span>Gupakira</button></div></section>
+<section id="sell" hidden><h2>Commande nshya</h2><input id="cn" placeholder="Izina ry'umukiriya"><input id="cp" type="tel" placeholder="Telefoni">
 <div id="pick"></div><div class="row"><b id="total">0 RWF</b><button id="save">Bika commande</button></div></section>
 <section id="stock" hidden><h2>Ibicuruzwa na stock</h2>
 <form id="add" hidden><input id="pn" placeholder="Izina ry'igicuruzwa" required><input id="pp" type="number" min="0" step="1" placeholder="Igiciro (RWF)" required><input id="ps" type="number" min="0" step="1" placeholder="Umubare uri muri stock" required><button>Ongeramo</button></form>
@@ -30,9 +45,8 @@ nav button.on{background:var(--n);color:#fff}
 <section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
 <section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
 <div id="staff" hidden></div>
-</main><nav>
-<button data-v="sell" class="on">Gucuruza</button><button data-v="stock">Stock</button>
-<button data-v="new">Kugenzura <b id="n1"></b></button><button data-v="verified">Gupakira <b id="n2"></b></button></nav></div>
+</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock</button>
+<button data-v="new"><span>🔍</span>Kugenzura <b id="n1"></b></button><button data-v="verified"><span>🗃️</span>Gupakira <b id="n2"></b></button></nav></div>
 <script type="module">
 const V="https://www.gstatic.com/firebasejs/13.0.0/firebase-";
 const {initializeApp}=await import(V+"app.js");
@@ -59,6 +73,9 @@ function drawOrders(){
   $("n2").textContent=orders.filter(o=>o.status==="verified").length||"";
 }
 $("login").onsubmit=e=>{e.preventDefault();A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value).catch(fail)};
+const dark=v=>document.documentElement.classList.toggle("dark",v);
+try{dark(localStorage.gdDark==="1")}catch(e){}
+$("theme").onclick=()=>{const v=!document.documentElement.classList.contains("dark");dark(v);try{localStorage.gdDark=v?"1":"0"}catch(e){}};
 $("out").onclick=()=>A.signOut(auth);
 A.onAuthStateChanged(auth,async u=>{
   unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
@@ -68,6 +85,9 @@ A.onAuthStateChanged(auth,async u=>{
   try{
     if(!owner&&!(await F.getDoc(F.doc(db,"ishamiStaff",u.uid))).exists()){$("uid").textContent=u.uid;$("denied").hidden=false;return}
   }catch(e){return fail(e)}
+  let name=u.displayName;
+  try{name=(await F.getDoc(F.doc(db,"users",u.uid))).data()?.name||name}catch(e){}
+  $("hi").textContent=(new Date().getHours()<12?"Mwaramutse":"Mwiriwe")+(name?", "+name:"");
   $("app").hidden=false;$("add").hidden=$("staff").hidden=!owner;
   $("staff").dataset.owner=owner;
   const watch=(n,cb)=>unsubs.push(F.onSnapshot(F.collection(db,n),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),fail));
@@ -98,7 +118,7 @@ $("save").onclick=async()=>{
 document.addEventListener("click",async e=>{
   const d=e.target.closest("button")?.dataset;if(!d)return;
   try{
-    if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}}
+    if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}scrollTo(0,0)}
     if(d.in){const n=parseInt(prompt("Wongeyeho bingahe?"));if(n>0)await F.updateDoc(F.doc(db,"ishamiProducts",d.in),{stock:F.increment(n)})}
     if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
     if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
