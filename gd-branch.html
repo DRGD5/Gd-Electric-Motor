@@ -51,6 +51,7 @@ input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
 .stats{margin-top:12px}.stats div{background:#8881;border:1px solid #8884;border-radius:14px;padding:12px;font-size:13px}.stats b{display:block;font-size:19px;color:var(--o)}
 .row.low{border-left-color:#c62828;background:#c628281a}#print{display:none}
 @media print{body>*{display:none!important}body>#print{display:block!important;color:#000;font:16px monospace;white-space:pre-wrap}body{background:#fff}}
+#wlist img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}nav button{font-size:11px;min-width:0}
 </style></head><body>
 <header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="mu" class="s" data-v="users" hidden>👥 <span>Genzura abakozi</span> <b id="n3"></b></button> <button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
 <form id="login" class="box card"><h2>Injira</h2>
@@ -63,7 +64,7 @@ input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
 <div id="app" hidden><div class="where">Uri muri <b>GD BRANCH</b></div><main>
 <section id="home"><div class="hero"><h2 id="hi"></h2>Curuza, kurikirana kandi ucunge commande za GD Branch.</div><div class="grid stats" id="stats"></div><h3>Ibyihuse</h3><div class="grid">
 <button data-v="sell"><span>🛒</span>Gucuruza</button><button data-v="new"><span>🔍</span>Kugenzura</button>
-<button data-v="stock"><span>📦</span>Stock</button><button data-v="verified"><span>🗃️</span>Gupakira</button><button data-v="history"><span>📊</span>Amateka na raporo</button></div></section>
+<button data-v="stock"><span>📦</span>Stock</button><button data-v="verified"><span>🗃️</span>Gupakira</button><button data-v="history"><span>📊</span>Amateka na raporo</button><button data-v="web"><span>🛍️</span>Products</button></div></section>
 <section id="sell" hidden><h2>Commande nshya</h2><input id="cn" placeholder="Izina ry'umukiriya"><input id="cp" type="tel" placeholder="Telefoni">
 <div id="pick"></div><div class="row"><b id="total">0 RWF</b><button id="save">Bika commande</button></div></section>
 <section id="stock" hidden><h2>Ibicuruzwa na stock</h2>
@@ -71,8 +72,8 @@ input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
 <input id="q" type="search" placeholder="Shakisha igicuruzwa"><div id="plist"></div></section>
 <section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
 <section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
-<section id="history" hidden><h2>Amateka na raporo</h2><div class="grid stats" id="sums"></div><div id="hlist"></div></section><section id="users" hidden><h2>Genzura abakozi</h2><div id="staff" hidden></div></section>
-</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock</button>
+<section id="web" hidden><h2>Products</h2><input id="wq" type="search" placeholder="Shakisha igicuruzwa"><div id="wlist"></div></section><section id="history" hidden><h2>Amateka na raporo</h2><div class="grid stats" id="sums"></div><div id="hlist"></div></section><section id="users" hidden><h2>Genzura abakozi</h2><div id="staff" hidden></div></section>
+</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="web"><span>🛍️</span>Products</button><button data-v="stock"><span>📦</span>Stock</button>
 <button data-v="new"><span>🔍</span>Kugenzura <b id="n1"></b></button><button data-v="verified"><span>🗃️</span>Gupakira <b id="n2"></b></button></nav></div>
 <div id="print"></div>
 <script>
@@ -85,6 +86,9 @@ Fungura konti|Register
 Amazina yawe|Your full name
 Password (inyuguti 6 nibura)|Password (at least 6 characters)
 Sohoka|Log out
+Kiri muri Branch, stock|In Branch, stock
+Ongera muri Branch|Add to Branch
+Umubare si wo.|Invalid quantity.
 Amateka na raporo|History and reports
 Shakisha igicuruzwa|Search products
 Stock iri gushira|Low stock
@@ -174,6 +178,13 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>Number(n).toLocaleString("en-US")+" RWF";
 let products=[],orders=[],cart={},owner=false,unsubs=[];
 const fail=e=>alert("Byanze: "+(e.code||e.message));
+let web=[];
+const webName=p=>p.rw||p.en||"";
+const inBranch=p=>products.find(x=>x.webId===p.id||x.name===webName(p));
+function drawWeb(){
+  const q=$("wq").value.toLowerCase();
+  $("wlist").innerHTML=web.filter(p=>(webName(p)+" "+(p.en||"")).toLowerCase().includes(q)).map(p=>{const b=inBranch(p);return `<div class="row"><div class="who">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:`<div class="av">📦</div>`}<div><b>${esc(webName(p))}</b><small>${Number(p.price)>0?money(p.price):"—"}</small></div></div>${b?`<small>✅ <span>Kiri muri Branch, stock</span> ${b.stock}</small>`:owner?`<button data-web="${p.id}">Ongera muri Branch</button>`:""}</div>`}).join("")||"<p>Nta gicuruzwa cyabonetse.</p>";
+}
 function drawCart(){
   $("total").textContent=money(products.reduce((t,p)=>t+p.price*(cart[p.id]||0),0));
 }
@@ -182,7 +193,7 @@ function draw(){
   const q=$("q").value.toLowerCase();
   $("plist").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div class="row ${p.stock<=5?"low":""}"><div><b>${esc(p.name)}</b><small>${money(p.price)}, stock ${p.stock}</small>${p.stock<=5?"<small>⚠️ <span>Stock iri gushira</span></small>":""}</div><div><button class="s" data-in="${p.id}">Ongera stock</button> ${owner?`<button class="s" data-ed="${p.id}">Hindura</button>`:""}</div></div>`).join("")||"<p>Nta gicuruzwa cyabonetse.</p>";
   stats();
-  drawCart();
+  drawCart();drawWeb();
 }
 const tile=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
 const since=days=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-days);return +d};
@@ -216,7 +227,7 @@ $("login").onclick=async e=>{const d=e.target.dataset;
 };
 $("out").onclick=()=>A.signOut(auth);
 A.onAuthStateChanged(auth,async u=>{
-  inApp(false);$("mu").hidden=true;$("users").hidden=true;$("history").hidden=true;$("home").hidden=false;for(const b of document.querySelectorAll("nav button"))b.classList.toggle("on",b.dataset.v==="home");for(const v of ["sell","stock","new","verified"])$(v).hidden=true;unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
+  inApp(false);$("mu").hidden=true;$("users").hidden=true;$("history").hidden=true;$("home").hidden=false;for(const b of document.querySelectorAll("nav button"))b.classList.toggle("on",b.dataset.v==="home");for(const v of ["sell","web","stock","new","verified"])$(v).hidden=true;unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
   $("login").hidden=!!u;$("out").hidden=!u;$("app").hidden=$("denied").hidden=true;
   if(!u)return;
   owner=u.email==="gady22th@gmail.com";
@@ -242,12 +253,13 @@ A.onAuthStateChanged(auth,async u=>{
     watch("ishamiRequests",l=>{$("reqs").innerHTML=l.map(r=>`<div class="row"><div><b>${esc(r.name)}</b><small>${esc(r.email)}</small></div><div><button data-ok="${r.id}" data-name="${esc(r.name)}" data-mail="${esc(r.email)}">Emera</button> <button class="s" data-no="${r.id}">Anga</button></div></div>`).join("")||"<p>Nta busabe bushya.</p>";$("n3").textContent=l.length||""});
     watch("ishamiStaff",l=>{$("team").innerHTML=l.map(m=>{const on=m.active!==false;return `<div class="row"><div class="who"><div class="av">${esc((m.name||"?")[0].toUpperCase())}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.email)}</small></div></div><div class="seg"><button class="${on?"act":""}" data-act="${m.id}" data-on="1">Active</button><button class="${on?"":"inact"}" data-act="${m.id}" data-on="0">Inactive</button></div></div>`}).join("")||"<p>Nta mukozi.</p>"});
   }
+  watch("products",l=>{web=l;drawWeb()});
   watch("ishamiProducts",l=>{products=l;draw()});
   watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
 });
 $("staff").innerHTML='<h3>Abasaba kwinjira</h3><div id="reqs"></div><h3>Abakozi</h3><div id="team"></div>';
 let newName="",myName="";
-$("q").oninput=draw;
+$("q").oninput=draw;$("wq").oninput=drawWeb;
 $("reg").onclick=async()=>{const n=$("rn").value.trim();if(n.length<2)return alert("Andika amazina yawe.");newName=n;
   try{const c=await A.createUserWithEmailAndPassword(auth,$("re").value.trim(),$("rp").value);await A.updateProfile(c.user,{displayName:n})}catch(e){fail(e)}};
 $("add").onsubmit=async e=>{e.preventDefault();try{await F.addDoc(F.collection(db,"ishamiProducts"),{name:$("pn").value.trim(),price:+$("pp").value,stock:parseInt($("ps").value)});e.target.reset()}catch(x){fail(x)}};
@@ -281,6 +293,8 @@ document.addEventListener("click",async e=>{
       else{let p=o.phone.replace(/\D/g,"");if(p.startsWith("0"))p="25"+p;window.open("https://wa.me/"+p+"?text="+encodeURIComponent(receipt(o)),"_blank")}}
     if(d.ed){const p=products.find(x=>x.id===d.ed),n=prompt("Izina ry'igicuruzwa",p.name);if(n===null)return;const v=prompt("Igiciro (RWF)",p.price);if(v===null)return;const c=parseInt(v);
       if(!n.trim()||!(c>=0))return alert("Izina cyangwa igiciro si byo.");await F.updateDoc(F.doc(db,"ishamiProducts",d.ed),{name:n.trim(),price:c})}
+    if(d.web){const p=web.find(x=>x.id===d.web);if(inBranch(p))return;const v=prompt("Umubare uri muri stock",0);if(v===null)return;const n=parseInt(v);if(!(n>=0))return alert("Umubare si wo.");
+      await F.setDoc(F.doc(db,"ishamiProducts","web_"+p.id),{name:webName(p),price:Math.round(Number(p.price))||0,stock:n,webId:p.id})}
     if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
     if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
       const r=F.doc(db,"ishamiOrders",d.x),o=(await t.get(r)).data();
