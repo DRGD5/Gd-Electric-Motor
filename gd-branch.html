@@ -52,6 +52,15 @@ input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
 .row.low{border-left-color:#c62828;background:#c628281a}#print{display:none}
 @media print{body>*{display:none!important}body>#print{display:block!important;color:#000;font:16px monospace;white-space:pre-wrap}body{background:#fff}}
 #wlist img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}nav button{font-size:11px;min-width:0}
+#wlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#wlist>p{grid-column:1/-1}
+.card2{background:#fff;border-radius:18px;padding:9px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 12px #10243e18;min-width:0}
+.card2 .pic{background:#8881;border:0;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;font-size:48px}
+#wlist .card2 img{width:100%;height:100%;border-radius:0}.card2 strong{font-size:17px}
+.buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.step{display:flex;flex:1;min-width:104px;border:1px solid #bcc5d1;border-radius:10px;overflow:hidden}
+.step button{background:none;border:0;color:inherit;padding:8px 11px}.step input{width:0;flex:1;margin:0;border:0;text-align:center;padding:4px;background:none;color:inherit}
+.buy .add{flex:1;background:#1d5fd6;border-color:#1d5fd6;color:#fff;padding:8px}
+#go{position:sticky;bottom:90px;margin-top:12px}.dark .card2{background:#1a2435}
+#zoom{position:fixed;inset:0;background:#000d;z-index:9;display:grid;place-items:center}#zoom img{max-width:96%;max-height:90%}
 </style></head><body>
 <header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="mu" class="s" data-v="users" hidden>👥 <span>Genzura abakozi</span> <b id="n3"></b></button> <button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
 <form id="login" class="box card"><h2>Injira</h2>
@@ -72,10 +81,10 @@ input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
 <input id="q" type="search" placeholder="Shakisha igicuruzwa"><div id="plist"></div></section>
 <section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
 <section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
-<section id="web" hidden><h2>Products</h2><input id="wq" type="search" placeholder="Shakisha igicuruzwa"><div id="wlist"></div></section><section id="history" hidden><h2>Amateka na raporo</h2><div class="grid stats" id="sums"></div><div id="hlist"></div></section><section id="users" hidden><h2>Genzura abakozi</h2><div id="staff" hidden></div></section>
+<section id="web" hidden><h2>Products</h2><input id="wq" type="search" placeholder="Shakisha igicuruzwa"><div id="wlist"></div><button id="go" class="wide" data-v="sell" hidden><span>Reba commande</span> (<b id="goN"></b>)</button></section><section id="history" hidden><h2>Amateka na raporo</h2><div class="grid stats" id="sums"></div><div id="hlist"></div></section><section id="users" hidden><h2>Genzura abakozi</h2><div id="staff" hidden></div></section>
 </main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="web"><span>🛍️</span>Products</button><button data-v="stock"><span>📦</span>Stock</button>
 <button data-v="new"><span>🔍</span>Kugenzura <b id="n1"></b></button><button data-v="verified"><span>🗃️</span>Gupakira <b id="n2"></b></button></nav></div>
-<div id="print"></div>
+<div id="print"></div><div id="zoom" hidden onclick="this.hidden=true"><img alt=""></div>
 <script>
 const EN=Object.fromEntries(`Injira|Sign in
 Unyibuke|Remember me
@@ -86,6 +95,10 @@ Fungura konti|Register
 Amazina yawe|Your full name
 Password (inyuguti 6 nibura)|Password (at least 6 characters)
 Sohoka|Log out
+muri stock|in stock
+Ongeraho|Add
+Ntikiri muri Branch|Not in Branch
+Reba commande|View order
 Kiri muri Branch, stock|In Branch, stock
 Ongera muri Branch|Add to Branch
 Umubare si wo.|Invalid quantity.
@@ -184,7 +197,12 @@ const webName=p=>p.rw||p.en||"";
 const inBranch=p=>products.find(x=>x.webId===p.id||x.name===webName(p));
 function drawWeb(){
   const q=$("wq").value.toLowerCase();
-  $("wlist").innerHTML=web.filter(p=>(webName(p)+" "+(p.en||"")).toLowerCase().includes(q)).map(p=>{const b=inBranch(p);return `<div class="row"><div class="who">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:`<div class="av">📦</div>`}<div><b>${esc(webName(p))}</b><small>${Number(p.price)>0?money(p.price):"—"}</small></div></div>${b?`<small>✅ <span>Kiri muri Branch, stock</span> ${b.stock}</small>`:owner?`<button data-web="${p.id}">Ongera muri Branch</button>`:""}</div>`}).join("")||"<p>Nta gicuruzwa cyabonetse.</p>";
+  $("wlist").innerHTML=web.filter(p=>(webName(p)+" "+(p.en||"")).toLowerCase().includes(q)).map(p=>{const b=inBranch(p);return `<div class="card2">
+<button class="pic" data-zoom="${esc(p.imageUrl||"")}">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy">`:"📦"}</button>
+<b>${esc(webName(p))}</b><strong>${money(b?b.price:Number(p.price)||0)}</strong>
+${b?`<small>${b.stock} <span>muri stock</span></small>${b.stock>0?`<div class="buy"><div class="step"><button data-step="-1">−</button><input type="number" value="1" min="1" max="${b.stock}"><button data-step="1">+</button></div><button class="add" data-add="${b.id}">Ongeraho</button></div>`:""}`:owner?`<button data-web="${p.id}">Ongera muri Branch</button>`:"<small>Ntikiri muri Branch</small>"}</div>`}).join("")||"<p>Nta gicuruzwa cyabonetse.</p>";
+  const c=Object.values(cart).reduce((a,n)=>a+n,0);
+  $("go").hidden=!c;$("goN").textContent=c;
 }
 function drawCart(){
   $("total").textContent=money(products.reduce((t,p)=>t+p.price*(cart[p.id]||0),0));
@@ -301,6 +319,9 @@ document.addEventListener("click",async e=>{
       if(!n.trim()||!(c>=0))return alert("Izina cyangwa igiciro si byo.");await F.updateDoc(F.doc(db,"ishamiProducts",d.ed),{name:n.trim(),price:c})}
     if(d.web){const p=web.find(x=>x.id===d.web);if(inBranch(p))return;const v=prompt("Umubare uri muri stock",0);if(v===null)return;const n=parseInt(v);if(!(n>=0))return alert("Umubare si wo.");
       await F.setDoc(F.doc(db,"ishamiProducts","web_"+p.id),{name:webName(p),price:Math.round(Number(p.price))||0,stock:n,webId:p.id})}
+    if(d.step){const i=e.target.closest(".step").querySelector("input");i.value=Math.min(+i.max,Math.max(1,(parseInt(i.value)||1)+ +d.step))}
+    if(d.zoom){$("zoom").querySelector("img").src=d.zoom;$("zoom").hidden=false}
+    if(d.add){const p=products.find(x=>x.id===d.add),n=Math.max(1,parseInt(e.target.closest(".buy").querySelector("input").value)||1);cart[p.id]=Math.min(p.stock,(cart[p.id]||0)+n);draw()}
     if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
     if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
       const r=F.doc(db,"ishamiOrders",d.x),o=(await t.get(r)).data();
