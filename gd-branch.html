@@ -32,8 +32,9 @@ nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6
 .pw{position:relative}.pw span{position:absolute;right:14px;top:17px}.card label{display:block;text-align:left;margin:8px 0 14px}.card label input{width:auto}
 .wide{width:100%}.card a{display:block;margin-top:18px;color:var(--o);font-weight:600}
 .dark .card{background:#1a2435}
+nav b:not(:empty),#mu b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6px}
 </style></head><body>
-<header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
+<header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="mu" class="s" data-v="users" hidden>👥 <span>Genzura abakozi</span> <b id="n3"></b></button> <button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
 <form id="login" class="box card"><h2>Injira</h2>
 <div id="lf"><input id="em" type="email" placeholder="Email"><div class="pw"><input id="pw" type="password" placeholder="Password"><span data-eye="pw">👁️</span></div>
 <label><input id="rem" type="checkbox" checked> Unyibuke</label><button class="wide">Injira</button>
@@ -52,8 +53,8 @@ nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6
 <div id="plist"></div></section>
 <section id="new" hidden><h2>Kugenzura</h2><div id="l-new"></div></section>
 <section id="verified" hidden><h2>Gupakira</h2><div id="l-verified"></div><h3>Zapakiwe</h3><div id="l-packed"></div></section>
-<div id="staff" hidden></div>
-</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock <b id="n3"></b></button>
+<section id="users" hidden><h2>Genzura abakozi</h2><div id="staff" hidden></div></section>
+</main><nav><button data-v="home" class="on"><span>🏠</span>Ahabanza</button><button data-v="sell"><span>➕</span>Gucuruza</button><button data-v="stock"><span>📦</span>Stock</button>
 <button data-v="new"><span>🔍</span>Kugenzura <b id="n1"></b></button><button data-v="verified"><span>🗃️</span>Gupakira <b id="n2"></b></button></nav></div>
 <script>
 const EN=Object.fromEntries(`Injira|Sign in
@@ -65,6 +66,7 @@ Fungura konti|Register
 Amazina yawe|Your full name
 Password (inyuguti 6 nibura)|Password (at least 6 characters)
 Sohoka|Log out
+Genzura abakozi|Manage users
 Utegereje kwemezwa|Waiting for approval
 Ubusabe bwawe bwoherejwe. Nyiri ubucuruzi namara kubwemeza, kanda hasi.|Your request was sent. Once the owner approves it, tap below.
 Ongera urebe|Check again
@@ -160,7 +162,7 @@ $("login").onclick=async e=>{const d=e.target.dataset;
 };
 $("out").onclick=()=>A.signOut(auth);
 A.onAuthStateChanged(auth,async u=>{
-  inApp(false);unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
+  inApp(false);$("mu").hidden=true;$("users").hidden=true;$("home").hidden=false;for(const b of document.querySelectorAll("nav button"))b.classList.toggle("on",b.dataset.v==="home");for(const v of ["sell","stock","new","verified"])$(v).hidden=true;unsubs.forEach(f=>f());unsubs=[];products=[];orders=[];cart={};
   $("login").hidden=!!u;$("out").hidden=!u;$("app").hidden=$("denied").hidden=true;
   if(!u)return;
   owner=u.email==="gady22th@gmail.com";
@@ -173,7 +175,7 @@ A.onAuthStateChanged(auth,async u=>{
   let name=u.displayName;
   try{name=(await F.getDoc(F.doc(db,"users",u.uid))).data()?.name||name}catch(e){}
   $("hi").textContent=(new Date().getHours()<12?"Mwaramutse":"Mwiriwe")+(name?", "+name:"");
-  $("app").hidden=false;inApp(true);$("add").hidden=$("staff").hidden=!owner;
+  $("app").hidden=false;inApp(true);$("mu").hidden=!owner;$("add").hidden=$("staff").hidden=!owner;
   $("staff").dataset.owner=owner;
   const watch=(n,cb)=>unsubs.push(F.onSnapshot(F.collection(db,n),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),fail));
   if(owner){
@@ -184,7 +186,6 @@ A.onAuthStateChanged(auth,async u=>{
   watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
 });
 $("staff").innerHTML='<h3>Abasaba kwinjira</h3><div id="reqs"></div><h3>Abakozi</h3><div id="team"></div>';
-$("stock").append($("staff"));
 let newName="";
 $("reg").onclick=async()=>{const n=$("rn").value.trim();if(n.length<2)return alert("Andika amazina yawe.");newName=n;
   try{const c=await A.createUserWithEmailAndPassword(auth,$("re").value.trim(),$("rp").value);await A.updateProfile(c.user,{displayName:n})}catch(e){fail(e)}};
@@ -209,7 +210,7 @@ $("save").onclick=async()=>{
 document.addEventListener("click",async e=>{
   const d=e.target.closest("button")?.dataset;if(!d)return;
   try{
-    if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}scrollTo(0,0)}
+    if(d.v){for(const b of document.querySelectorAll("nav button")){b.classList.toggle("on",b.dataset.v===d.v);$(b.dataset.v).hidden=b.dataset.v!==d.v}$("users").hidden=d.v!=="users";scrollTo(0,0)}
     if(d.in){const n=parseInt(prompt("Wongeyeho bingahe?"));if(n>0)await F.updateDoc(F.doc(db,"ishamiProducts",d.in),{stock:F.increment(n)})}
     if(d.ok){await F.setDoc(F.doc(db,"ishamiStaff",d.ok),{name:d.name,email:d.mail,at:Date.now()});await F.deleteDoc(F.doc(db,"ishamiRequests",d.ok))}
     if(d.no&&confirm("Kwanga ubu busabe?"))await F.deleteDoc(F.doc(db,"ishamiRequests",d.no));
