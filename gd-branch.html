@@ -179,6 +179,7 @@ const money=n=>Number(n).toLocaleString("en-US")+" RWF";
 let products=[],orders=[],cart={},owner=false,unsubs=[];
 const fail=e=>alert("Byanze: "+(e.code||e.message));
 let web=[];
+const SAMPLES=[{"id": "1", "en": "Electric Motor", "rw": "Moteri y'amashanyarazi", "price": 85000}, {"id": "2", "en": "Fan Motor", "rw": "Moteri ya fan", "price": 28000}, {"id": "3", "en": "Water Pump", "rw": "Pompe y'amazi", "price": 65000, "imageUrl": "img-pump.webp"}, {"id": "4", "en": "Motor Spare Parts", "rw": "Ibikoresho bya moteri", "price": 12000}, {"id": "5", "en": "Industrial Motor", "rw": "Moteri yo mu nganda", "price": 145000}, {"id": "6", "en": "Cooling Fan", "rw": "Fan ikonjesha", "price": 35000}];
 const webName=p=>p.rw||p.en||"";
 const inBranch=p=>products.find(x=>x.webId===p.id||x.name===webName(p));
 function drawWeb(){
@@ -253,7 +254,12 @@ A.onAuthStateChanged(auth,async u=>{
     watch("ishamiRequests",l=>{$("reqs").innerHTML=l.map(r=>`<div class="row"><div><b>${esc(r.name)}</b><small>${esc(r.email)}</small></div><div><button data-ok="${r.id}" data-name="${esc(r.name)}" data-mail="${esc(r.email)}">Emera</button> <button class="s" data-no="${r.id}">Anga</button></div></div>`).join("")||"<p>Nta busabe bushya.</p>";$("n3").textContent=l.length||""});
     watch("ishamiStaff",l=>{$("team").innerHTML=l.map(m=>{const on=m.active!==false;return `<div class="row"><div class="who"><div class="av">${esc((m.name||"?")[0].toUpperCase())}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.email)}</small></div></div><div class="seg"><button class="${on?"act":""}" data-act="${m.id}" data-on="1">Active</button><button class="${on?"":"inact"}" data-act="${m.id}" data-on="0">Inactive</button></div></div>`}).join("")||"<p>Nta mukozi.</p>"});
   }
-  watch("products",l=>{web=l;drawWeb()});
+  let dbP=[],hidden=[],over={};
+  const merge=()=>{web=[...dbP,...SAMPLES.filter(p=>!hidden.includes(p.id)).map(p=>{const o={...p,...over[p.id],id:p.id};return o})];drawWeb()};
+  merge();
+  watch("products",l=>{dbP=l;merge()});
+  unsubs.push(F.onSnapshot(F.doc(db,"settings","hidden"),d=>{hidden=(d.data()?.products||[]).map(String);merge()},fail));
+  unsubs.push(F.onSnapshot(F.doc(db,"settings","sampleProductOverrides"),d=>{over=d.data()||{};merge()},fail));
   watch("ishamiProducts",l=>{products=l;draw()});
   watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
 });
