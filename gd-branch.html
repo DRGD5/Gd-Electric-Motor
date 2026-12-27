@@ -33,6 +33,21 @@ nav b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6
 .wide{width:100%}.card a{display:block;margin-top:18px;color:var(--o);font-weight:600}
 .dark .card{background:#1a2435}
 nav b:not(:empty),#mu b:not(:empty){background:#c62828;color:#fff;border-radius:10px;padding:1px 6px}
+header{background:linear-gradient(135deg,#10243e,#1d4a86);color:#fff;border:0;border-bottom:4px solid var(--o)}
+header .brand small{color:#b9cbe6}header .logo{background:#fff}header button.s{background:#ffffff1f;color:#fff;border-color:#ffffff40;padding:8px 14px;font-size:14px}
+.where{background:var(--o);color:#10243e;text-align:center;padding:8px}
+.row{border-radius:16px;box-shadow:0 3px 12px #10243e18;border-left:4px solid var(--o)}
+section h2{margin:14px 0 10px}section h3{border-left:5px solid var(--o);padding-left:10px}
+.grid button{box-shadow:0 4px 14px #10243e1f;border:0;border-top:5px solid var(--o)}.grid button:nth-child(even){border-top-color:#2457a6}
+.grid span{width:58px;height:58px;line-height:58px;border-radius:50%;background:#e8720c1f;margin:0 auto 8px}
+nav{box-shadow:0 -4px 16px #10243e22;padding:6px}nav button{border-radius:14px;padding:9px 2px}
+input:focus{outline:2px solid var(--o)}button:active{transform:scale(.96)}
+.who{display:flex;gap:12px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2457a6,#10243e);color:#fff;display:grid;place-items:center;font-weight:800}
+.seg{display:flex;width:100%;background:#8884;border-radius:30px;padding:4px}
+.seg button{flex:1;background:none;border:0;border-radius:30px;padding:9px;color:inherit}
+.seg button.act{background:#15803d;color:#fff}.seg button.inact{background:#c62828;color:#fff}
+.dark header{background:linear-gradient(135deg,#0b1526,#16325a)}.dark header button.s{background:#ffffff1f}
 </style></head><body>
 <header><div class="brand"><div class="logo">GD</div><div><strong>GD Branch</strong><small>Sales Panel</small></div></div><div><button id="mu" class="s" data-v="users" hidden>👥 <span>Genzura abakozi</span> <b id="n3"></b></button> <button id="lang" class="s" hidden>EN</button> <button id="theme" class="s" aria-label="Umwijima">🌙</button> <button id="out" class="s" hidden>Sohoka</button></div></header>
 <form id="login" class="box card"><h2>Injira</h2>
@@ -66,6 +81,8 @@ Fungura konti|Register
 Amazina yawe|Your full name
 Password (inyuguti 6 nibura)|Password (at least 6 characters)
 Sohoka|Log out
+Konti yahagaritswe|Account deactivated
+Konti yawe ntikora ubu. Vugisha nyiri ubucuruzi.|Your account is inactive. Contact the owner.
 Genzura abakozi|Manage users
 Utegereje kwemezwa|Waiting for approval
 Ubusabe bwawe bwoherejwe. Nyiri ubucuruzi namara kubwemeza, kanda hasi.|Your request was sent. Once the owner approves it, tap below.
@@ -167,7 +184,12 @@ A.onAuthStateChanged(auth,async u=>{
   if(!u)return;
   owner=u.email==="gady22th@gmail.com";
   try{
-    if(!owner&&!(await F.getDoc(F.doc(db,"ishamiStaff",u.uid))).exists()){
+    const me=owner?null:await F.getDoc(F.doc(db,"ishamiStaff",u.uid));
+    if(me?.exists()){
+      if(me.data().active===false){$("denied").querySelector("h2").textContent="Konti yahagaritswe";$("denied").querySelector("p").textContent="Konti yawe ntikora ubu. Vugisha nyiri ubucuruzi.";$("denied").hidden=false;return}
+      unsubs.push(F.onSnapshot(me.ref,d=>{if(!d.exists()||d.data().active===false)location.reload()},()=>location.reload()));
+    }
+    if(me&&!me.exists()){
       const r=F.doc(db,"ishamiRequests",u.uid);
       if(!(await F.getDoc(r)).exists())await F.setDoc(r,{name:(newName||u.displayName||u.email).slice(0,100),email:u.email,at:Date.now()});
       $("denied").hidden=false;return}
@@ -180,7 +202,7 @@ A.onAuthStateChanged(auth,async u=>{
   const watch=(n,cb)=>unsubs.push(F.onSnapshot(F.collection(db,n),s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),fail));
   if(owner){
     watch("ishamiRequests",l=>{$("reqs").innerHTML=l.map(r=>`<div class="row"><div><b>${esc(r.name)}</b><small>${esc(r.email)}</small></div><div><button data-ok="${r.id}" data-name="${esc(r.name)}" data-mail="${esc(r.email)}">Emera</button> <button class="s" data-no="${r.id}">Anga</button></div></div>`).join("")||"<p>Nta busabe bushya.</p>";$("n3").textContent=l.length||""});
-    watch("ishamiStaff",l=>{$("team").innerHTML=l.map(m=>`<div class="row"><div><b>${esc(m.name||m.id)}</b><small>${esc(m.email)}</small></div><button class="s" data-rm="${m.id}">Kuraho</button></div>`).join("")||"<p>Nta mukozi.</p>"});
+    watch("ishamiStaff",l=>{$("team").innerHTML=l.map(m=>{const on=m.active!==false;return `<div class="row"><div class="who"><div class="av">${esc((m.name||"?")[0].toUpperCase())}</div><div><b>${esc(m.name||m.id)}</b><small>${esc(m.email)}</small></div></div><div class="seg"><button class="${on?"act":""}" data-act="${m.id}" data-on="1">Active</button><button class="${on?"":"inact"}" data-act="${m.id}" data-on="0">Inactive</button></div></div>`}).join("")||"<p>Nta mukozi.</p>"});
   }
   watch("ishamiProducts",l=>{products=l;draw()});
   watch("ishamiOrders",l=>{orders=l.sort((a,b)=>b.createdAt-a.createdAt);drawOrders()});
@@ -214,7 +236,7 @@ document.addEventListener("click",async e=>{
     if(d.in){const n=parseInt(prompt("Wongeyeho bingahe?"));if(n>0)await F.updateDoc(F.doc(db,"ishamiProducts",d.in),{stock:F.increment(n)})}
     if(d.ok){await F.setDoc(F.doc(db,"ishamiStaff",d.ok),{name:d.name,email:d.mail,at:Date.now()});await F.deleteDoc(F.doc(db,"ishamiRequests",d.ok))}
     if(d.no&&confirm("Kwanga ubu busabe?"))await F.deleteDoc(F.doc(db,"ishamiRequests",d.no));
-    if(d.rm&&confirm("Kuraho uyu mukozi?"))await F.deleteDoc(F.doc(db,"ishamiStaff",d.rm));
+    if(d.act)await F.updateDoc(F.doc(db,"ishamiStaff",d.act),{active:d.on==="1"});
     if(d.go)await F.updateDoc(F.doc(db,"ishamiOrders",d.go),{status:d.s});
     if(d.x&&confirm("Guhagarika iyi commande? Stock irasubizwa."))await F.runTransaction(db,async t=>{
       const r=F.doc(db,"ishamiOrders",d.x),o=(await t.get(r)).data();
